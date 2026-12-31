@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Consente il traffico HTTP in chiaro: la piattaforma gira sul NUC di casa
+    senza TLS.
+
+    Con targetSdk >= 28 Android lo bloccherebbe, e il blocco dipende dal
+    targetSdk dell'app, non dalla versione di Android del telefono: vale anche
+    su Android 14.
+
+    Prima di un uso che esca da casa: restringere a <domain-config> con
+    l'indirizzo della piattaforma, oppure passare a TLS.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

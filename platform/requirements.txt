@@ -1,0 +1,10 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+
+# Richiesto da FastAPI per leggere i `Form(...)`, cioè il login di
+# amministrazione e i pulsanti delle pagine. Mancava, e sul Mac non si vedeva
+# perché era già installato da qualcos'altro: il difetto è emerso solo alla
+# prima installazione pulita, su Ubuntu, dove la piattaforma non è partita
+# affatto. Una dipendenza che c'è per caso è una dipendenza non dichiarata.
+python-multipart>=0.0.9

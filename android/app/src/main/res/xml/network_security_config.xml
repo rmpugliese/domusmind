@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SVILUPPO: consente il traffico HTTP in chiaro, perché la piattaforma gira
+    sul Mac in LAN senza TLS.
+
+    Con targetSdk >= 28 Android lo bloccherebbe di default, e il blocco dipende
+    dal targetSdk dell'app, non dalla versione di Android del robot: vale anche
+    su Android 6.
+
+    Prima di un uso reale: restringere a <domain-config> con l'indirizzo della
+    piattaforma, oppure passare a TLS. Attenzione che il trust store di
+    Android <= 7.0 non contiene ISRG Root X1, quindi un certificato
+    Let's Encrypt non verrebbe accettato dal temi V2.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

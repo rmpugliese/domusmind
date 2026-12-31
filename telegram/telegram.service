@@ -1,0 +1,40 @@
+[Unit]
+Description=DomusMind — agente Telegram: un orecchio e una bocca in più
+Documentation=file:/home/roby/domusmind/telegram/agente.py
+
+# `network-online`, non il semplice `network`: la prima cosa che fa l'agente è
+# chiamare api.telegram.org e la piattaforma. Partire mentre la rete non c'è
+# ancora significa due errori al primo secondo che nessuno rileggerà.
+#
+# `After=domusmind.service` e non `Requires`: se la piattaforma è giù, l'agente
+# deve restare vivo e riprovare — il battito è già scritto per sopportarlo. Un
+# `Requires` lo trascinerebbe giù insieme, e perderemmo anche la possibilità di
+# scrivere al bot per chiedere cosa sta succedendo.
+Wants=network-online.target
+After=network-online.target domusmind.service
+
+[Service]
+Type=simple
+User=roby
+Group=roby
+WorkingDirectory=/home/roby/domusmind/telegram
+
+# **`python3` di sistema, non un venv.** L'agente usa solo la libreria
+# standard: niente `requests`, niente libreria di Telegram. Non è purismo —
+# è che `urllib` basta per due chiamate HTTP, e una dipendenza in meno è un
+# aggiornamento in meno che un giorno rompe la casa.
+ExecStart=/usr/bin/python3 /home/roby/domusmind/telegram/agente.py
+
+# Senza, i log arrivano al journal a blocchi e durante un guasto si leggono
+# minuti dopo il fatto.
+Environment=PYTHONUNBUFFERED=1
+
+Restart=always
+RestartSec=10
+
+# La chiave del dispositivo sta in telegram/chiave.json con permessi 0600, e il
+# token in /home/roby/domusmind/.env. Nessuno dei due passa da qui: una unit di
+# systemd è leggibile da tutta la macchina.
+
+[Install]
+WantedBy=multi-user.target

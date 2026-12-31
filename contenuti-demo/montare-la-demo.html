@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Montare la demo</title>
+<style>
+/* Nessun font esterno di proposito: questa pagina si legge dove la demo si
+   monta, e lì la rete può non esserci o essere ospite e filtrata. */
+:root {
+  --fondo: #f2f1ed; --carta: #ffffff; --inchiostro: #16252c; --tenue: #5d6b70;
+  --linea: #d7d5cf; --segnale: #b4541f; --fatto: #2f6475; --fatto-tenue: #e7eef0;
+  --allarme-fondo: #fcf2ea;
+  --testo: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #10191d; --carta: #182429; --inchiostro: #e8eaea; --tenue: #93a3a8;
+    --linea: #2a383e; --segnale: #e08a4e; --fatto: #6fa8b8; --fatto-tenue: #1d2e34;
+    --allarme-fondo: #2a1f18; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #10191d; --carta: #182429; --inchiostro: #e8eaea; --tenue: #93a3a8;
+  --linea: #2a383e; --segnale: #e08a4e; --fatto: #6fa8b8; --fatto-tenue: #1d2e34;
+  --allarme-fondo: #2a1f18; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--inchiostro); font-family: var(--testo);
+       font-size: 16px; line-height: 1.5; margin: 0; }
+.foglio { max-width: 44rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px; }
+
+header h1 { font-size: clamp(1.6rem, 5vw, 2.1rem); font-weight: 600;
+            letter-spacing: -0.015em; margin: 0 0 4px; text-wrap: balance; }
+header p { color: var(--tenue); margin: 0; font-size: 0.95rem; }
+header .quando { display: inline-block; margin-top: 12px; font-size: 0.78rem;
+  font-family: var(--mono); color: var(--tenue);
+  border: 1px solid var(--linea); border-radius: 999px; padding: 2px 10px; }
+
+.avanzamento { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--fondo); padding-block: 10px; margin-block: 20px 4px;
+  border-bottom: 1px solid var(--linea); display: flex; align-items: center;
+  gap: 12px; flex-wrap: wrap; }
+body::before { content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); background: var(--fondo); z-index: 11; }
+.barra { flex: 1 1 140px; min-width: 0; height: 6px; background: var(--linea);
+         border-radius: 3px; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: var(--fatto); transition: width .2s; }
+.conteggio { font-family: var(--mono); font-size: 0.85rem; color: var(--tenue);
+             font-variant-numeric: tabular-nums; }
+button.azzera { font: inherit; font-size: 0.82rem; color: var(--tenue); background: none;
+  border: 1px solid var(--linea); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+button.azzera:hover { color: var(--inchiostro); }
+
+section { margin-top: 30px; }
+.fascia { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 3px; }
+.fascia h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.lettera { font-family: var(--mono); font-size: 0.8rem; color: var(--fatto);
+           border: 1px solid var(--fatto); border-radius: 4px; padding: 1px 7px; flex: none; }
+section > .guida { font-size: 0.93rem; color: var(--tenue); margin: 0 0 12px; }
+
+ol.voci { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+li.voce { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px;
+  padding: 11px 13px; display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+li.voce.trappola { border-left: 3px solid var(--segnale); background: var(--allarme-fondo); }
+li.voce.spuntata { background: var(--fatto-tenue); border-color: transparent; }
+li.voce.spuntata .cosa { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--tenue); }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--fatto);
+  cursor: pointer; flex: none; }
+label { cursor: pointer; min-width: 0; }
+.cosa { font-weight: 500; display: block; }
+.perche { color: var(--tenue); font-size: 0.88rem; margin-top: 3px; display: block; }
+.marchio { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--segnale); display: inline-block; margin-top: 4px; }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--fatto-tenue);
+  padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+li.voce.spuntata code, li.voce.trappola code { background: transparent; border: 1px solid var(--linea); }
+
+dl.guasti { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl.guasti dt { font-weight: 600; }
+dl.guasti dd { margin: 3px 0 0; color: var(--tenue); font-size: 0.93rem; }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--linea);
+         color: var(--tenue); font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .barra i { transition: none; } }
+
+@media print {
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .avanzamento, button.azzera { display: none; }
+  .foglio { max-width: none; padding: 0; }
+  li.voce, section { break-inside: avoid; background: #fff; border-color: #bbb; }
+  li.voce.trappola { border-left: 3px solid #000; }
+  .fascia h2 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="foglio">
+
+<header>
+  <h1>Montare la demo</h1>
+  <p>Dalla scatola al robot che si muove. Il bordo arancione segna le <strong>trappole</strong>: cose che sembrano funzionare e non funzionano, o che si scoprono tardi.</p>
+  <span class="quando">rivisto il 30 ottobre 2026, dopo il montaggio in aula</span>
+</header>
+
+<div class="avanzamento">
+  <div class="barra"><i id="riempimento"></i></div>
+  <span class="conteggio" id="conteggio">0 / 0</span>
+  <button class="azzera" id="azzera" type="button">Azzera</button>
+</div>
+
+<div id="blocchi"></div>
+
+<section>
+  <div class="fascia"><h2>Se qualcosa non va</h2></div>
+  <p class="guida">Prima di smontare tutto, guarda qui: sono i guasti che capitano davvero.</p>
+  <dl class="guasti" id="guasti"></dl>
+</section>
+
+<footer>
+  Le spunte restano su questo dispositivo, in questo browser.
+  Se montate in due su due telefoni, ognuno vede le proprie.
+</footer>
+
+</div>
+
+<script>
+const BLOCCHI = [
+  ["A", "Cosa serve", "Controllate di avere tutto prima di cominciare: tornare indietro costa più che contare adesso.", [
+    ["Il robot temi, carico", "Sotto il 30% non fatelo camminare: si ferma a metà piano.", false],
+    ["Il computer con piattaforma e cruscotto", "", false],
+    ["La telecamera di profondità e il suo cavo USB", "Portate un cavo di scorta: è il pezzo che dà più problemi.", false],
+    ["La cassettiera con il suo Arduino", "Se la demo prevede i farmaci.", false],
+    ["Qualcosa per fissare la telecamera", "Morsetto, nastro, un supporto. <strong>Non appoggiata.</strong>", true],
+    ["Rete, e sapere l'indirizzo del computer", "Robot e computer devono vedersi. Senza rete non si parlano.", false]
+  ]],
+
+  ["B", "Montare", "Prima le cose fisiche, poi i programmi. Al contrario si fa il doppio del lavoro.", [
+    ["Decidere i quattro posti e segnarli per terra", "Base, reception, stanza paziente, farmacia. <strong>Almeno tre metri l'uno dall'altro</strong>, se lo spazio c'è.", true],
+    ["Insegnare i quattro posti al robot, andandoci davvero", "Non salvateli tutti dallo stesso punto: il robot crederebbe che la struttura sia larga due metri, e in demo non si muoverebbe.", true],
+    ["Mettere la telecamera dove inquadra il pavimento della stanza paziente", "Deve vedere il pavimento, non solo le teste.", false],
+    ["<strong>Fissarla</strong>", "Una telecamera che cade perde la taratura, e da quel momento vede cadute che non esistono. È successo davvero.", true],
+    ["Collegare l'Arduino dei cassetti al tablet del robot", "", false]
+  ]],
+
+  ["C", "Accendere, in quest'ordine", "L'ordine conta in due punti. Negli altri no.", [
+    ["Accendere il computer e far partire i tre servizi", "<code>sudo systemctl start domusmind ocio oakd</code> — o verificare che siano già su.", false],
+    ["Verificare che le due pagine rispondano", "La piattaforma sulla porta <code>8000</code>, il cruscotto sulla <code>8100</code>.", false],
+    ["Solo <em>dopo</em> aver collegato l'Arduino, riavviare l'app sul robot", "Il robot dice cosa sa fare <strong>una volta sola, all'avvio</strong>. Se collegate i cassetti ad app già accesa, la piattaforma continua a credere che non ci siano — e rifiuta il piano dei farmaci quando lo importate. Successo il 30 ottobre: il cassetto era attaccato e funzionante, e per la piattaforma non esisteva.", true],
+    ["Accettare la richiesta di permesso USB sul tablet, spuntando «usa sempre»", "Senza la spunta ricompare a ogni riattacco. Una finestra di sistema a metà demo blocca il cassetto finché qualcuno non tocca lo schermo.", true],
+    ["Controllare che il robot dichiari 23 capacità, non 21", "Le due in più sono <code>apri_cassetto</code> e <code>chiudi_cassetto</code>. Se sono 21, l'Arduino non è stato visto: rifate il punto sopra.", true],
+    ["Impostare il codice dei cassetti sul robot", "Sta su quel robot e basta: il codice di un altro robot non vale. Senza, i cassetti non si aprono.", true],
+    ["Aggiungere in rubrica il contatto per la videochiamata, poi <strong>riavviare di nuovo l'app</strong>", "Vale la stessa regola dei cassetti: il robot dice una volta sola, all'avvio, chi ha in rubrica. Se aggiungete un contatto dopo, la piattaforma non lo sa — e sbaglia in <em>tutte e due</em> le direzioni, dicendo «eseguibile» per un nome che non esiste più.", true],
+    ["Leggere il <strong>nome esatto</strong> del contatto e metterlo nel piano «Chiama il medico»", "Il nome va copiato com'è: <code>Roberto-Pugliese</code> col trattino non è <code>Roberto Pugliese</code> con lo spazio. Maiuscole e minuscole invece non contano.", true]
+  ]],
+
+  ["D", "Verificare che si parlino", "Cinque minuti adesso valgono mezz'ora dopo.", [
+    ["Nella pagina dei dispositivi, robot e telecamera risultano visti da pochi secondi", "Se uno dice «visto 4 ore fa», non è collegato: non ha senso andare avanti.", false],
+    ["Importare i piani e le note", "<code>python3 tools/porta_contenuti.py importa contenuti.json</code>", false],
+    ["Controllare che ogni piano risulti eseguibile da qualcuno", "«Eseguibile da nessuno» vuol dire che cita un luogo o una capacità che questo robot non ha. L'importazione lo dice già mentre importa, e salta quelli che non compila.", false],
+    ["Mandare il robot in stanza paziente e riportarlo alla base", "È la prova che la mappa è giusta e che si muove.", false]
+  ]],
+
+  ["E", "La telecamera", "È il pezzo che richiede più attenzione, e l'unico dove l'istinto inganna.", [
+    ["Accendere il rilevamento", "Dopo ogni accensione è spento, di proposito. Si accende dal cruscotto o dai piani.", true],
+    ["Tarare il pavimento <strong>mentre una persona cammina</strong>", "Non serve il campo libero: è il contrario. La taratura misura dove sta il corpo di chi è in piedi, e poi mette il pavimento più sotto. Senza nessuno davanti non misura niente.", true],
+    ["Camminare 30 secondi, da un metro fino a tre o quattro", "Sempre visibili, avanti e indietro. Da vicino si vede solo il busto, e il calcolo esce sbagliato.", true],
+    ["Controllare i numeri che escono", "Almeno <strong>40 campioni</strong> e <strong>due metri</strong> fra il punto più vicino e il più lontano. Una taratura buona ne dà 250–370 su cinque metri.", true],
+    ["Provare una caduta, a sala vuota", "Sdraiatevi e restate fermi venti secondi. La quota sana sta fra 0,5 e 0,9.", true],
+    ["Se la quota esce 1,0, fermatevi", "Vuol dire che la telecamera vede <em>tutto</em> sotto il pavimento: si è spostata. Rifissatela e ritarate.", true],
+    ["Se escono <code>rilevamento_incerto</code>, cambiate posizione e riprovate finché non ne escono più", "Non spostate la telecamera a caso: provate a sdraiarvi in un altro punto della stanza. Il 30 ottobre sei tentativi su undici sono usciti incerti, poi la posizione giusta li ha azzerati di colpo. <strong>Trovata quella, non toccate più niente</strong> — e durante la demo sdraiatevi lì.", true]
+  ]],
+
+  ["F", "Prima che entri il pubblico", "", [
+    ["Creare la regola della caduta e provarla sdraiandosi", "Che la telecamera veda lo sapete. Che la regola faccia partire il robot, no.", true],
+    ["Fare le tre domande a voce", "Il tempo, le farmacie di turno, una curiosità. Se risponde male, lo scoprite adesso.", false],
+    ["Controllare che nell'archivio si veda almeno una foto", "Se non si vede nessuna immagine, manca il consenso nell'anagrafe della stanza, oppure la stanza non dichiara i suoi dispositivi.", true],
+    ["Provare il pulsante <strong>Ferma il robot</strong> del cruscotto con un piano davvero in corso", "Non basta vedere che il pulsante c'è. Il 30 ottobre rispondeva <code>500</code>: il piano si fermava, ma chi premeva vedeva un errore. Lanciate «Accoglienza in reception» e fermatelo.", true],
+    ["Sapere che «ferma» a voce funziona solo se il robot vi sta ascoltando", "Il microfono si apre con la parola di richiamo o toccando lo schermo, e il rilevatore della parola di richiamo non sente sempre. <strong>Toccate lo schermo e poi dite «ferma».</strong> Il pulsante del cruscotto è la via che non dipende dall'orecchio.", true],
+    ["Riportare il robot alla base", "La demo comincia da lì.", false]
+  ]]
+];
+
+const GUASTI = [
+  ["Il robot dice di non sapere dov'è",
+   "Si è disorientato — capita se urta qualcosa. Mandatelo alla base: si riorienta in meno di un minuto. Non spegnetelo."],
+  ["La telecamera segnala cadute che non ci sono",
+   "Quasi sempre si è spostata, e la taratura non vale più. Controllate la quota: se è 1,0, vede tutto sotto il pavimento. Rifissate e ritarate."],
+  ["Compare «non riesco a dire se qualcuno è a terra»",
+   "Il messaggio dice di controllare il collegamento, e <strong>quasi sempre il collegamento non c'entra</strong>: il 30 ottobre la telecamera era su USB3 a 5 Gbit al secondo, senza un errore di bus. Vuol dire che il rilevatore <em>perde la persona</em>, non che la telecamera perde fotogrammi. Provate a sdraiarvi in un altro punto, più lontano dai bordi dell'inquadratura. Il software comunque sta facendo la cosa giusta: si rifiuta di dichiarare una caduta su prove insufficienti."],
+  ["Un piano si interrompe o non arriva in fondo",
+   "Guardate la colonna «esito» fra i comandi: dice perché, con parole. «Nessuna risposta in 20 secondi» vuol dire che il robot ha chiesto e non ha sentito nessuno. Un passo che fallisce con «HTTP 404 nessun contenuto» vuol dire che il piano cita un video o un'immagine che su questa installazione non esiste."],
+  ["Il robot riparte da capo invece di proseguire il giro",
+   "Un passo che aspetta una persona e non la trova fa prendere al piano il ramo «non mi ha seguito nessuno». Se l'attesa è di pochi secondi, chi cammina dietro al robot non fa in tempo: o si allunga l'attesa, o si toglie il passo."],
+  ["Il cassetto non si apre",
+   "Provate dalla schermata «Prova cassetti» dell'app: verifica il collegamento con l'Arduino senza passare dalla piattaforma. Se lì funziona, manca il codice dei cassetti sul robot."],
+  ["«Contatto sconosciuto» quando chiama",
+   "Il nome nel piano non corrisponde a nessun contatto in rubrica. Attenzione: <strong>può anche voler dire che la piattaforma ha una lista vecchia</strong> — riavviate l'app, rileggete i nomi veri dalla pagina del dispositivo, e copiate quello esatto nel piano."],
+  ["Il cruscotto mostra un errore che non va più via",
+   "Il messaggio resta nell'indirizzo della pagina, e la mappa si ricarica da sola ogni pochi secondi riportandolo. Ricaricate la pagina a mano, senza la parte dopo il punto interrogativo: se l'errore era passeggero, sparisce."]
+];
+
+const CHIAVE = "montaggio-domusmind-v2";
+let stato = {};
+try { stato = JSON.parse(localStorage.getItem(CHIAVE) || "{}"); } catch (e) { stato = {}; }
+function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) {} }
+
+function aggiorna() {
+  const tutte = document.querySelectorAll('input[type="checkbox"]');
+  const fatte = document.querySelectorAll('input[type="checkbox"]:checked').length;
+  document.getElementById("conteggio").textContent = fatte + " / " + tutte.length;
+  document.getElementById("riempimento").style.width =
+    (tutte.length ? (fatte / tutte.length) * 100 : 0) + "%";
+}
+
+const contenitore = document.getElementById("blocchi");
+BLOCCHI.forEach(([lettera, titolo, guida, voci], b) => {
+  const sez = document.createElement("section");
+  sez.innerHTML = '<div class="fascia"><span class="lettera">' + lettera + '</span>' +
+    '<h2>' + titolo + '</h2></div>' +
+    (guida ? '<p class="guida">' + guida + '</p>' : '');
+  const ol = document.createElement("ol");
+  ol.className = "voci";
+  voci.forEach(([cosa, perche, trappola], i) => {
+    const id = "m" + b + "-" + i;
+    const li = document.createElement("li");
+    li.className = "voce" + (trappola ? " trappola" : "");
+    li.innerHTML = '<input type="checkbox" id="' + id + '">' +
+      '<label for="' + id + '"><span class="cosa">' + cosa + '</span>' +
+      (perche ? '<span class="perche">' + perche + '</span>' : '') +
+      (trappola ? '<span class="marchio">trappola</span>' : '') + '</label>';
+    ol.appendChild(li);
+    const casella = li.querySelector("input");
+    casella.checked = !!stato[id];
+    li.classList.toggle("spuntata", casella.checked);
+    casella.addEventListener("change", () => {
+      stato[id] = casella.checked;
+      li.classList.toggle("spuntata", casella.checked);
+      salva(); aggiorna();
+    });
+  });
+  sez.appendChild(ol);
+  contenitore.appendChild(sez);
+});
+
+const guasti = document.getElementById("guasti");
+GUASTI.forEach(([quando, cosa]) => {
+  const dt = document.createElement("dt");
+  dt.textContent = quando;
+  const dd = document.createElement("dd");
+  dd.innerHTML = cosa;
+  guasti.append(dt, dd);
+});
+
+document.getElementById("azzera").addEventListener("click", () => {
+  stato = {}; salva();
+  document.querySelectorAll('input[type="checkbox"]').forEach(c => {
+    c.checked = false; c.closest("li").classList.remove("spuntata");
+  });
+  aggiorna();
+});
+
+aggiorna();
+</script>
+</body>
+</html>

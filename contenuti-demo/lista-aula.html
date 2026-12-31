@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista d'aula</title>
+<style>
+  :root {
+    --sfondo: #F7F6F2;
+    --carta: #FFFFFF;
+    --inchiostro: #14222E;
+    --inchiostro-tenue: #4A5A62;
+    --inchiostro-fioco: #7A8C94;
+    --bordo: #D9D6CE;
+    --bordo-forte: #AEB8BC;
+    --fatto: #2E6B4F;
+    --fatto-sfondo: #EDF5F0;
+    --allarme: #9B3B2E;
+    --allarme-sfondo: #FBF0ED;
+    --evidenza: #14222E;
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --sfondo: #12171A;
+      --carta: #1A2227;
+      --inchiostro: #E8E6E1;
+      --inchiostro-tenue: #B4BEC3;
+      --inchiostro-fioco: #7E8C93;
+      --bordo: #2C373D;
+      --bordo-forte: #3E4C54;
+      --fatto: #6FC49A;
+      --fatto-sfondo: #17282120;
+      --allarme: #E8927F;
+      --allarme-sfondo: #2A1C1920;
+      --evidenza: #E8E6E1;
+    }
+  }
+  :root[data-theme="dark"] {
+    --sfondo: #12171A;
+    --carta: #1A2227;
+    --inchiostro: #E8E6E1;
+    --inchiostro-tenue: #B4BEC3;
+    --inchiostro-fioco: #7E8C93;
+    --bordo: #2C373D;
+    --bordo-forte: #3E4C54;
+    --fatto: #6FC49A;
+    --fatto-sfondo: #17282120;
+    --allarme: #E8927F;
+    --allarme-sfondo: #2A1C1920;
+    --evidenza: #E8E6E1;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--sfondo);
+    color: var(--inchiostro);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 0 16px 80px;
+  }
+  .foglio { max-width: 820px; margin: 0 auto; }
+
+  header { padding: 48px 0 8px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 6px; font-weight: 650; letter-spacing: -0.01em; }
+  .sottotitolo { color: var(--inchiostro-tenue); margin: 0; font-size: 16px; }
+  .quando {
+    display: inline-block; margin-top: 14px; font-size: 13px;
+    color: var(--inchiostro-fioco); border: 1px solid var(--bordo-forte);
+    border-radius: 999px; padding: 3px 11px;
+  }
+
+  h2 {
+    font-size: 13px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--inchiostro-fioco); font-weight: 600;
+    margin: 44px 0 14px; padding-bottom: 7px; border-bottom: 1px solid var(--bordo);
+  }
+  h2 .conteggio { text-transform: none; letter-spacing: 0; float: right; font-weight: 400; }
+
+  ol, ul { margin: 0; padding: 0; list-style: none; }
+
+  .voce {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--carta); border: 1px solid var(--bordo);
+    border-radius: 11px; padding: 15px 17px; margin-bottom: 9px;
+  }
+  .voce input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none;
+    flex: 0 0 auto; width: 21px; height: 21px; margin: 2px 0 0;
+    border: 1.5px solid var(--bordo-forte); border-radius: 5px;
+    background: transparent; cursor: pointer; position: relative;
+  }
+  .voce input[type="checkbox"]:checked { background: var(--fatto); border-color: var(--fatto); }
+  .voce input[type="checkbox"]:checked::after {
+    content: ""; position: absolute; left: 6.5px; top: 2.5px;
+    width: 5px; height: 10px; border: solid #fff;
+    border-width: 0 2.2px 2.2px 0; transform: rotate(43deg);
+  }
+  .voce input[type="checkbox"]:checked ~ .testo { opacity: 0.45; }
+  .voce input[type="checkbox"]:checked ~ .testo .titolo { text-decoration: line-through; }
+  .testo { flex: 1; min-width: 0; }
+  .titolo { font-weight: 600; display: block; margin-bottom: 2px; }
+  .nota { color: var(--inchiostro-tenue); font-size: 14.5px; }
+
+  .voce.fatta {
+    background: var(--fatto-sfondo); border-color: var(--bordo);
+  }
+  .segno {
+    flex: 0 0 auto; width: 21px; height: 21px; margin-top: 2px;
+    color: var(--fatto); font-weight: 700; text-align: center; line-height: 21px;
+  }
+  .prova {
+    display: block; margin-top: 4px; font-size: 13px; color: var(--inchiostro-fioco);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+
+  .riquadro {
+    background: var(--carta); border: 1px solid var(--bordo);
+    border-left: 3px solid var(--allarme); border-radius: 11px;
+    padding: 18px 20px; margin: 10px 0 0;
+  }
+  .riquadro h3 { margin: 0 0 8px; font-size: 18px; color: var(--allarme); }
+  .riquadro p { margin: 0 0 10px; color: var(--inchiostro-tenue); font-size: 15px; }
+  .riquadro p:last-child { margin-bottom: 0; }
+  .riquadro b { color: var(--evidenza); }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--bordo); }
+  th { color: var(--inchiostro-fioco); font-weight: 600; font-size: 12.5px;
+       text-transform: uppercase; letter-spacing: 0.05em; }
+  td.esito { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  td.ok { color: var(--fatto); font-weight: 600; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 0.88em; background: var(--sfondo);
+    border: 1px solid var(--bordo); border-radius: 4px; padding: 1px 5px;
+  }
+  .voce.fatta code { background: var(--carta); }
+
+  .piede {
+    margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--bordo);
+    color: var(--inchiostro-fioco); font-size: 13.5px;
+  }
+  .azzera {
+    background: none; border: 1px solid var(--bordo-forte); color: var(--inchiostro-fioco);
+    border-radius: 7px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .azzera:hover { color: var(--inchiostro); border-color: var(--inchiostro-fioco); }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; font-size: 11.5pt; }
+    .voce, .riquadro { break-inside: avoid; border-color: #bbb; background: #fff; }
+    .azzera { display: none; }
+    h2 { break-after: avoid; }
+  }
+  @media (max-width: 560px) {
+    h1 { font-size: 27px; }
+    header { padding-top: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="foglio">
+
+<header>
+  <h1>Lista d'aula</h1>
+  <p class="sottotitolo">Preparare la macchina 10.103.22.56 e il robot <code>temi-12c62fe0</code> per la demo.</p>
+  <span class="quando">Stato verificato il 30 ottobre 2026, alle 09:30</span>
+</header>
+
+<h2>Fatto e verificato stamattina <span class="conteggio">9 voci</span></h2>
+<ul>
+  <li class="voce fatta"><span class="segno">✓</span><span class="testo">
+    <span class="titolo">Codice allineato al Mac</span>
+    <span class="nota">17 file copiati — 15 modificati e 2 nuovi. La telecamera non è stata toccata: <code>agente.py</code> era già identico, e riavviarla avrebbe buttato via la taratura.</span>
+    <span class="prova">69 file su 69 con la stessa impronta · backup in /home/corsoai/prima-del-30ott.tar.gz</span>
+  </span></li>
+
+  <li class="voce fatta"><span class="segno">✓</span><span class="testo">
+    <span class="titolo">Servizi riavviati</span>
+    <span class="nota">Piattaforma, OCIO e telecamera attivi. Nessun errore nel giornale.</span>
+    <span class="prova">domusmind · ocio · oakd — attivi dalle 09:07:40</span>
+  </span></li>
+
+  <li class="voce fatta"><span class="segno">✓</span><span class="testo">
+    <span class="titolo">Rotte nuove registrate</span>
+    <span class="nota">Il pulsante Ferma, «Guarda adesso», la conservazione del registro e il filtro sugli eventi rispondono davvero, non solo nel codice.</span>
+    <span class="prova">/comandi/ferma · /conservazione · /eventi/nascondi · /eventi/mostra · commuta</span>
+  </span></li>
+
+  <li class="voce fatta"><span class="segno">✓</span><span class="testo">
+    <span class="titolo">Cassettiera collegata e dichiarata</span>
+    <span class="nota">Il cassetto era attaccato ma la piattaforma non lo sapeva: il robot manda l'elenco delle sue capacità <b>una volta sola, all'avvio</b>. È bastato far ripartire l'app.</span>
+    <span class="prova">«Cassettiera collegata: 2 cassetti» · manifest accettato: 23 capability, 4 location</span>
+  </span></li>
+
+  <li class="voce fatta"><span class="segno">✓</span><span class="testo">
+    <span class="titolo">Contenuti importati</span>
+    <span class="nota">14 piani e 4 note. I nove che si scontravano con quelli già in aula sono risultati <b>identici</b> una volta compilati, quindi saltarli non ha perso niente.</span>
+    <span class="prova">tutti i piani eseguibili dal robot — tranne «Tara Pavimento», che è della telecamera</span>
+  </span></li>
+
+  <li class="voce fatta"><span class="segno">✓</span><span class="testo">
+    <span class="titolo">Regola «Persona a terra» — era già a posto</span>
+    <span class="nota">Non va rifatta. Cita già gli identificativi d'aula.</span>
+    <span class="prova">da oakd-5c957f17 → piano «Vai a vedere» su temi-12c62fe0 · pausa 10 min</span>
+  </span></li>
+
+  <li class="voce fatta"><span class="segno">✓</span><span class="testo">
+    <span class="titolo">Anagrafe di OCIO — era già a posto</span>
+    <span class="nota">Non va rifatta. Senza questa, l'operatore non vedrebbe una sola immagine.</span>
+    <span class="prova">«Stanza paziente» · consenso di ripresa acceso · oakd-5c957f17 e temi-12c62fe0</span>
+  </span></li>
+
+  <li class="voce fatta"><span class="segno">✓</span><span class="testo">
+    <span class="titolo">Contatto della videochiamata</span>
+    <span class="nota">Il piano «Chiama il medico» cita <code>Roberto-Pugliese</code>, e su questo robot quel contatto esiste. Funziona com'è, senza modifiche.</span>
+    <span class="prova">7 contatti letti dopo il riavvio dell'app — Roby non esiste più, era un residuo</span>
+  </span></li>
+
+  <li class="voce fatta"><span class="segno">✓</span><span class="testo">
+    <span class="titolo">Telecamera tarata e in rilevamento</span>
+    <span class="nota">Non è stata toccata e non va toccata. Le ultime tre prove di caduta sono andate a buon fine.</span>
+    <span class="prova">USB3 a 5000 Mbps, porta 4-1, zero errori di bus</span>
+  </span></li>
+</ul>
+
+<h2>Da fare <span class="conteggio">5 voci</span></h2>
+<ol id="dafare">
+  <li class="voce"><input type="checkbox" id="c1"><label class="testo" for="c1">
+    <span class="titolo">Il codice dei cassetti</span>
+    <span class="nota">Vive sul robot come impronta, non si importa e non si copia. Va rimesso a mano dopo ogni installazione.</span>
+  </label></li>
+
+  <li class="voce"><input type="checkbox" id="c2"><label class="testo" for="c2">
+    <span class="titolo">Il compito delle 08:00 — «Promemoria della terapia»</span>
+    <span class="nota">I compiti in aula sono a zero. Creare <b>solo</b> questo: gli altri due di casa appartengono alla sorveglianza notturna, e quello delle 23:00 spegnerebbe il rilevamento il giorno dopo.</span>
+  </label></li>
+
+  <li class="voce"><input type="checkbox" id="c3"><label class="testo" for="c3">
+    <span class="titolo">La scadenza del registro</span>
+    <span class="nota">OCIO → Amministrazione. Le fotografie sono già a 3 giorni; il registro non è impostato e ci sono <b>634 eventi</b>. Prima di premere Salva, la pagina dice quante righe sta per portare via: è il momento da far notare.</span>
+  </label></li>
+
+  <li class="voce"><input type="checkbox" id="c4"><label class="testo" for="c4">
+    <span class="titolo">Cancellare «Vai in stanza paziente»</span>
+    <span class="nota">Unico piano rimasto della vecchia installazione. Non è nel file dei contenuti e non serve alla demo.</span>
+  </label></li>
+
+  <li class="voce"><input type="checkbox" id="c5"><label class="testo" for="c5">
+    <span class="titolo">Prova generale della caduta</span>
+    <span class="nota">Sdraiarsi davanti alla telecamera e seguire la catena intera: caduta → regola → «Vai a vedere» → domanda → risposta visibile in OCIO. È l'unico modo di sapere che funziona <i>oggi</i>.</span>
+  </label></li>
+</ol>
+
+<h2>La telecamera, con onestà</h2>
+<div class="riquadro">
+  <h3>Il messaggio di errore punta nella direzione sbagliata</h3>
+  <p>Quando il rilevamento non riesce, l'agente scrive <i>«la telecamera sta vedendo a singhiozzo — controlla il collegamento»</i>. <b>Il collegamento non c'entra:</b> la OAK-D è su USB3 a 5000 Mbps e il giornale di sistema non ha un solo errore di bus.</p>
+  <p>Quello che succede davvero è un'altra cosa: la persona <b>è</b> sotto il piano per i venti secondi richiesti, ma viene <b>vista</b> solo 14–39 volte invece delle 40 necessarie. Non è la telecamera che perde fotogrammi, è il rilevatore che perde la persona. Dipende da dove si sdraia e da come è inquadrata.</p>
+  <table>
+    <tr><th>ora</th><th>esito</th><th>ora</th><th>esito</th></tr>
+    <tr><td class="esito">07:18</td><td>incerto</td><td class="esito">07:52</td><td>incerto</td></tr>
+    <tr><td class="esito">07:38</td><td class="ok">caduta</td><td class="esito">08:05</td><td>incerto</td></tr>
+    <tr><td class="esito">07:39</td><td>incerto</td><td class="esito">08:07</td><td class="ok">caduta</td></tr>
+    <tr><td class="esito">07:40</td><td class="ok">caduta</td><td class="esito">08:12</td><td class="ok">caduta</td></tr>
+    <tr><td class="esito">07:42</td><td>incerto</td><td class="esito">08:14</td><td class="ok">caduta</td></tr>
+    <tr><td class="esito">07:45</td><td>incerto</td><td class="esito"></td><td></td></tr>
+  </table>
+  <p style="margin-top:12px"><b>Dopo le 08:06 non c'è più un solo incerto.</b> Qualcosa è cambiato lì — con ogni probabilità la posizione della telecamera o della persona. La configurazione attuale è quella buona: <b>non spostare niente</b>, e quando ti sdrai per la demo, sdraiati dove ti sei sdraiato alle 08:12.</p>
+</div>
+
+<h2>La regola dei contatti, da ricordare</h2>
+<div class="riquadro" style="border-left-color: var(--bordo-forte)">
+  <h3 style="color: var(--inchiostro)">Tre passi, e il secondo è quello che si dimentica</h3>
+  <p><b>1.</b> Aggiungi il contatto nella rubrica dell'account temi del robot. Sono account temi, non numeri di telefono.</p>
+  <p><b>2. Riavvia l'app DomusMind.</b> Il robot manda l'elenco dei contatti una volta sola, all'avvio. Finché non riparte, la piattaforma ragiona su una lista vecchia e sbaglia in <i>tutte e due</i> le direzioni: dice «eseguibile» per un nome che non esiste più, e «non eseguibile» per quello giusto.</p>
+  <p><b>3.</b> Leggi il nome esatto e mettilo nel piano. Maiuscole e minuscole non contano; tutto il resto sì — <code>Roberto-Pugliese</code> col trattino non è <code>Roberto Pugliese</code> con lo spazio.</p>
+  <p>Stamattina questa regola ha spiegato da sola due cose: perché il cassetto non risultava collegato, e perché la lista dei contatti conteneva un <code>Roby</code> che sul robot non c'è.</p>
+</div>
+
+<div class="piede">
+  <p>Le spunte restano su questo computer e su questo browser. Non vanno da nessuna parte.</p>
+  <button class="azzera" id="azzera">Azzera le spunte</button>
+</div>
+
+</div>
+<script>
+  (function () {
+    var chiave = "lista-aula-30ott";
+    var caselle = document.querySelectorAll('#dafare input[type="checkbox"]');
+
+    function leggi() {
+      try { return JSON.parse(localStorage.getItem(chiave) || "{}"); }
+      catch (e) { return {}; }
+    }
+    function scrivi(stato) {
+      try { localStorage.setItem(chiave, JSON.stringify(stato)); } catch (e) {}
+    }
+
+    var stato = leggi();
+    caselle.forEach(function (c) {
+      if (stato[c.id]) c.checked = true;
+      c.addEventListener("change", function () {
+        var s = leggi();
+        s[c.id] = c.checked;
+        scrivi(s);
+      });
+    });
+
+    document.getElementById("azzera").addEventListener("click", function () {
+      caselle.forEach(function (c) { c.checked = false; });
+      scrivi({});
+    });
+  })();
+</script>
+</body>
+</html>

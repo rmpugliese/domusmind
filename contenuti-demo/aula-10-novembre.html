@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aula — ultime prove</title>
+<style>
+/* Nessun font esterno: in aula la rete è ospite e filtrata. */
+:root {
+  --fondo: #f2f1ed; --carta: #ffffff; --inchiostro: #16252c; --tenue: #5d6b70;
+  --linea: #d7d5cf; --segnale: #b4541f; --fatto: #2f6475; --fatto-tenue: #e7eef0;
+  --allarme-fondo: #fcf2ea;
+  --testo: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #10191d; --carta: #182429; --inchiostro: #e8eaea; --tenue: #93a3a8;
+    --linea: #2a383e; --segnale: #e08a4e; --fatto: #6fa8b8; --fatto-tenue: #1d2e34;
+    --allarme-fondo: #2a1f18; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #10191d; --carta: #182429; --inchiostro: #e8eaea; --tenue: #93a3a8;
+  --linea: #2a383e; --segnale: #e08a4e; --fatto: #6fa8b8; --fatto-tenue: #1d2e34;
+  --allarme-fondo: #2a1f18; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--inchiostro); font-family: var(--testo);
+       font-size: 16px; line-height: 1.5; margin: 0; }
+.foglio { max-width: 44rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px; }
+
+header h1 { font-size: clamp(1.6rem, 5vw, 2.1rem); font-weight: 600;
+            letter-spacing: -0.015em; margin: 0 0 4px; text-wrap: balance; }
+header p { color: var(--tenue); margin: 0; font-size: 0.95rem; }
+header .quando { display: inline-block; margin-top: 12px; font-size: 0.78rem;
+  font-family: var(--mono); color: var(--tenue);
+  border: 1px solid var(--linea); border-radius: 999px; padding: 2px 10px; }
+
+.avanzamento { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--fondo); padding-block: 10px; margin-block: 20px 4px;
+  border-bottom: 1px solid var(--linea); display: flex; align-items: center;
+  gap: 12px; flex-wrap: wrap; }
+body::before { content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); background: var(--fondo); z-index: 11; }
+.barra { flex: 1 1 140px; min-width: 0; height: 6px; background: var(--linea);
+         border-radius: 3px; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: var(--fatto); transition: width .2s; }
+.conteggio { font-family: var(--mono); font-size: 0.85rem; color: var(--tenue);
+             font-variant-numeric: tabular-nums; }
+button.azzera { font: inherit; font-size: 0.82rem; color: var(--tenue); background: none;
+  border: 1px solid var(--linea); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+button.azzera:hover { color: var(--inchiostro); }
+
+section { margin-top: 30px; }
+.fascia { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 3px; }
+.fascia h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.lettera { font-family: var(--mono); font-size: 0.8rem; color: var(--fatto);
+           border: 1px solid var(--fatto); border-radius: 4px; padding: 1px 7px; flex: none; }
+section > .guida { font-size: 0.93rem; color: var(--tenue); margin: 0 0 12px; }
+
+ol.voci { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+li.voce { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px;
+  padding: 11px 13px; display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+li.voce.trappola { border-left: 3px solid var(--segnale); background: var(--allarme-fondo); }
+li.voce.spuntata { background: var(--fatto-tenue); border-color: transparent; }
+li.voce.spuntata .cosa { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--tenue); }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--fatto);
+  cursor: pointer; flex: none; }
+label { cursor: pointer; min-width: 0; }
+.cosa { font-weight: 500; display: block; }
+.perche { color: var(--tenue); font-size: 0.88rem; margin-top: 3px; display: block; }
+.marchio { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--segnale); display: inline-block; margin-top: 4px; }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--fatto-tenue);
+  padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+li.voce.spuntata code, li.voce.trappola code { background: transparent; border: 1px solid var(--linea); }
+
+dl.guasti { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl.guasti dt { font-weight: 600; }
+dl.guasti dd { margin: 3px 0 0; color: var(--tenue); font-size: 0.93rem; }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--linea);
+         color: var(--tenue); font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .barra i { transition: none; } }
+
+@media print {
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .avanzamento, button.azzera { display: none; }
+  .foglio { max-width: none; padding: 0; }
+  li.voce, section { break-inside: avoid; background: #fff; border-color: #bbb; }
+  li.voce.trappola { border-left: 3px solid #000; }
+  .fascia h2 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="foglio">
+
+<header>
+  <h1>Aula — ultime prove</h1>
+  <p>Prima si allinea, poi si rimette a posto quello che il 30 ottobre è rimasto indietro, poi si prova. Il bordo arancione segna le <strong>trappole</strong>.</p>
+  <span class="quando">10 novembre 2026</span>
+</header>
+
+<div class="avanzamento">
+  <div class="barra"><i id="riempimento"></i></div>
+  <span class="conteggio" id="conteggio">0 / 0</span>
+  <button class="azzera" id="azzera" type="button">Azzera</button>
+</div>
+
+<div id="blocchi"></div>
+
+<section>
+  <div class="fascia"><h2>Se qualcosa non va</h2></div>
+  <p class="guida">Sono i guasti già visti sul campo, con la causa vera accanto.</p>
+  <dl class="guasti" id="guasti"></dl>
+</section>
+
+<footer>
+  Le spunte restano su questo dispositivo, in questo browser.
+</footer>
+
+</div>
+
+<script>
+const BLOCCHI = [
+  ["A", "Allineare il robot", "L'aula ha l'app del 30 ottobre. Dentro ci sono cinque correzioni che quel robot non ha.", [
+    ["Installare l'app nuova", "<code>adb install -r contenuti-demo/domusmind-2026-11-10.apk</code> — poi chiudere e riaprire l'app sul robot.", false],
+    ["Se l'adb fa i capricci, <code>adb kill-server</code> e riprovare dopo dieci secondi", "Successo stamattina: la porta rispondeva, il robot era vivo, ma il dispositivo risultava <code>offline</code>. Era il server adb locale, non il robot. È tornato al terzo tentativo.", true],
+    ["Controllare che il robot dichiari <strong>23 capacità</strong>", "Se sono 21 il cassetto non è stato visto: ricollegarlo e <em>poi</em> riavviare l'app, in quest'ordine.", true],
+    ["Controllare i contatti e il nome nel piano «Chiama il medico»", "Il robot manda la rubrica una volta sola, all'avvio. Il nome va copiato dalla pagina del dispositivo, non riscritto: in aula era <code>Roberto-Pugliese</code> col trattino.", true]
+  ]],
+
+  ["B", "Rimettere a posto il 30 ottobre", "Tre cose erano rimaste indietro quel giorno, e una è grossa.", [
+    ["<strong>Riaccendere la regola «Persona a terra»</strong>", "Era spenta dalle 09:07 del 30 ottobre: quel giorno venti cadute rilevate e diciotto senza conseguenze. Senza questa, la demo non ha apertura.", true],
+    ["Creare il compito delle <strong>08:00</strong> — «Promemoria della terapia»", "In aula i compiti sono zero. Creare solo questo: quello delle 23:00 spegnerebbe il rilevamento il giorno dopo.", true],
+    ["Chiudere i due comandi rimasti aperti", "Sono il 15 e il 17, le «Accoglienza in reception» fermate prima della correzione del pulsante. Nel cruscotto risultano «in corso» a robot fermo.", false],
+    ["Decidere su «Visita guidata» e «C'è qualcuno in stanza»", "La prima chiede «Cosa vuoi sapere?» tre volte e aspetta: con il microfono che abbiamo, si pianta. La seconda è la versione acerba di «Vai a vedere».", true]
+  ]],
+
+  ["C", "Le due correzioni mai provate", "Fatte stamattina, installate, ma il caso non si è ancora presentato. Provarle prima di tutto il resto: sono trenta secondi.", [
+    ["Parlare sopra al robot <em>mentre fa la domanda</em>", "Deve <strong>ignorare</strong> e continuare a chiedere. Il 10 novembre a casa il rumore è diventato «vai alla base di ricarica» e il robot è partito a metà domanda.", true],
+    ["Guardare che durante un piano non dica più «Siamo arrivati in…»", "Dentro un piano deve tacere e lasciar parlare il piano. Mandato a voce, invece, l'annuncio ci deve ancora essere.", false],
+    ["Parlare sopra al robot <em>mentre dice una frase lunga</em>", "La frase deve arrivare in fondo. Nel cruscotto l'esito dice «detto»; se dice «detto a metà: interrotto», è stata tagliata.", false]
+  ]],
+
+  ["D", "Le prove della demo, in ordine", "Dalla più importante alla meno. Se il tempo finisce, finisce dal fondo.", [
+    ["<strong>La caduta</strong> — sdraiarsi e lasciar fare", "Caduta → regola → il robot parte da solo → chiede → se nessuno risponde fotografa. È il cuore, e in aula non è mai stato provato dopo i cambiamenti. Richiede il punto B1.", true],
+    ["«Vai a vedere» a mano, tutti e tre i rami", "Rispondendo «sì», rispondendo «no», e <strong>senza rispondere</strong>. Il ramo del silenzio — tre tentativi poi la foto — è quello che si mostra al pubblico.", false],
+    ["La conversazione: il tempo, le farmacie di turno, una domanda libera", "È la parte che nessuno si aspetta da un robot, e non va data per scontata.", false],
+    ["«Consegna farmaci» — il cassetto", "Va in farmacia, chiede i farmaci per il signor Rossi, aspetta che il cassetto si richiuda, li porta in stanza. Serve il <strong>codice dei cassetti impostato sul robot</strong>.", true],
+    ["«Chiama il medico» — la videochiamata", "Serve qualcuno che risponda, deciso prima. Improvvisare una chiamata a cui nessuno risponde è peggio che saltarla.", true],
+    ["«Guarda adesso» dalla mappa", "Una fotografia senza muovere il robot. Tocca telecamera, consenso e archivio insieme, in venti secondi.", false],
+    ["«Accoglienza in reception», e fermarlo col pulsante", "Il giro parla da solo in ogni stanza. Mentre va da una stanza all'altra, premere <strong>Ferma il robot</strong> su OCIO: deve rispondere senza errore e il comando deve risultare concluso.", true],
+    ["Il compito delle 08:00", "Spostare l'ora a due minuti avanti e aspettare insieme. È l'unico momento che non si mostra a comando.", false],
+    ["Conservazione e filtro «Cadute»", "Le due durate e il filtro sugli eventi. Da far notare: dice quante righe sta per portare via <em>prima</em> che tu prema Salva.", false]
+  ]]
+];
+
+const GUASTI = [
+  ["Il robot arriva ma il piano non va avanti",
+   "Un esito perso per un buco di rete. Da stamattina il robot riprova quattro volte, a 2, 4 e 8 secondi — ma se succede lo stesso, premere <strong>Ferma il robot</strong> su OCIO e rilanciare. Nel registro si riconosce da <code>esito non riferito: irraggiungibile</code>."],
+  ["Il robot non si ferma quando dico «ferma»",
+   "Il microfono non era aperto. Si apre con la parola di richiamo o <strong>toccando lo schermo</strong>, e il rilevatore di temi non sente sempre. Tocca lo schermo e poi parla. Il pulsante del cruscotto è la via che non dipende dall'orecchio."],
+  ["Compare «non riesco a dire se qualcuno è a terra»",
+   "Il messaggio dice di controllare il collegamento e <strong>quasi sempre il collegamento non c'entra</strong>: il 30 ottobre la telecamera era su USB3 a 5 Gbit/s senza un errore di bus. Il rilevatore perde la persona, non la telecamera i fotogrammi. Sdraiarsi in un altro punto, più lontano dai bordi dell'inquadratura."],
+  ["«Contatto sconosciuto» quando chiama",
+   "Tre cause diverse dietro un messaggio solo: il contatto non esiste, l'invito non è stato accettato, oppure <strong>la piattaforma ha una lista vecchia</strong>. Riavviare l'app, rileggere i nomi dalla pagina del dispositivo, copiare quello esatto."],
+  ["Il cruscotto mostra un errore che non va più via",
+   "Il messaggio resta nell'indirizzo e la mappa si ricarica da sola riportandolo. Ricaricare a mano senza la parte dopo il punto interrogativo."],
+  ["Il robot dice di non sapere dov'è",
+   "Si è disorientato. Mandarlo alla base: si riorienta in meno di un minuto. Non spegnerlo."]
+];
+
+const CHIAVE = "aula-10-novembre-v1";
+let stato = {};
+try { stato = JSON.parse(localStorage.getItem(CHIAVE) || "{}"); } catch (e) { stato = {}; }
+function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) {} }
+
+function aggiorna() {
+  const tutte = document.querySelectorAll('input[type="checkbox"]');
+  const fatte = document.querySelectorAll('input[type="checkbox"]:checked').length;
+  document.getElementById("conteggio").textContent = fatte + " / " + tutte.length;
+  document.getElementById("riempimento").style.width =
+    (tutte.length ? (fatte / tutte.length) * 100 : 0) + "%";
+}
+
+const contenitore = document.getElementById("blocchi");
+BLOCCHI.forEach(([lettera, titolo, guida, voci], b) => {
+  const sez = document.createElement("section");
+  sez.innerHTML = '<div class="fascia"><span class="lettera">' + lettera + '</span>' +
+    '<h2>' + titolo + '</h2></div>' +
+    (guida ? '<p class="guida">' + guida + '</p>' : '');
+  const ol = document.createElement("ol");
+  ol.className = "voci";
+  voci.forEach(([cosa, perche, trappola], i) => {
+    const id = "a" + b + "-" + i;
+    const li = document.createElement("li");
+    li.className = "voce" + (trappola ? " trappola" : "");
+    li.innerHTML = '<input type="checkbox" id="' + id + '">' +
+      '<label for="' + id + '"><span class="cosa">' + cosa + '</span>' +
+      (perche ? '<span class="perche">' + perche + '</span>' : '') +
+      (trappola ? '<span class="marchio">trappola</span>' : '') + '</label>';
+    ol.appendChild(li);
+    const casella = li.querySelector("input");
+    casella.checked = !!stato[id];
+    li.classList.toggle("spuntata", casella.checked);
+    casella.addEventListener("change", () => {
+      stato[id] = casella.checked;
+      li.classList.toggle("spuntata", casella.checked);
+      salva(); aggiorna();
+    });
+  });
+  sez.appendChild(ol);
+  contenitore.appendChild(sez);
+});
+
+const guasti = document.getElementById("guasti");
+GUASTI.forEach(([quando, cosa]) => {
+  const dt = document.createElement("dt");
+  dt.textContent = quando;
+  const dd = document.createElement("dd");
+  dd.innerHTML = cosa;
+  guasti.append(dt, dd);
+});
+
+document.getElementById("azzera").addEventListener("click", () => {
+  stato = {}; salva();
+  document.querySelectorAll('input[type="checkbox"]').forEach(c => {
+    c.checked = false; c.closest("li").classList.remove("spuntata");
+  });
+  aggiorna();
+});
+
+aggiorna();
+</script>
+</body>
+</html>

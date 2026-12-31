@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="960" viewBox="0 0 1720 960" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="freccia" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#1F3864"/>
+    </marker>
+    <marker id="frecciaFuori" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#A6501E"/>
+    </marker>
+  </defs>
+
+  <rect width="1720" height="960" fill="#FFFFFF"/>
+
+  <!-- ── il confine di casa ───────────────────────────────────────────── -->
+  <rect x="40" y="86" width="1170" height="820" rx="26"
+        fill="#F5F8FC" stroke="#1F3864" stroke-width="3" stroke-dasharray="14 9"/>
+  <text x="70" y="60" font-size="30" font-weight="bold" fill="#1F3864">L’abitazione</text>
+  <text x="70" y="130" font-size="21" fill="#4A5568">Rete locale. Nessun dato esce, nessuna porta in ascolto verso l’esterno.</text>
+
+  <!-- ── il computer di casa ──────────────────────────────────────────── -->
+  <rect x="470" y="380" width="440" height="230" rx="16" fill="#1F3864"/>
+  <text x="690" y="428" font-size="25" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Computer di casa</text>
+  <line x1="510" y1="448" x2="870" y2="448" stroke="#5B7FB5" stroke-width="1.5"/>
+  <text x="690" y="487" font-size="21" fill="#D8E4F5" text-anchor="middle">Piattaforma: decide, coordina, conserva</text>
+  <text x="690" y="527" font-size="21" fill="#D8E4F5" text-anchor="middle">Modello linguistico, in esecuzione locale</text>
+  <text x="690" y="567" font-size="21" fill="#D8E4F5" text-anchor="middle">Base dati e fotografie</text>
+
+  <!-- ── il robot ─────────────────────────────────────────────────────── -->
+  <g>
+    <rect x="120" y="200" width="290" height="150" rx="14" fill="#FFFFFF" stroke="#1F3864" stroke-width="2.5"/>
+    <!-- sagoma stilizzata del robot: schermo su stelo con base -->
+    <rect x="150" y="228" width="62" height="46" rx="6" fill="#1F3864"/>
+    <rect x="176" y="274" width="10" height="34" fill="#1F3864"/>
+    <path d="M156,318 H206 L214,332 H148 Z" fill="#1F3864"/>
+    <text x="238" y="258" font-size="23" font-weight="bold" fill="#1F3864">Robot mobile</text>
+    <text x="238" y="290" font-size="18" fill="#4A5568">ascolta, parla,</text>
+    <text x="238" y="314" font-size="18" fill="#4A5568">si sposta, fotografa</text>
+  </g>
+
+  <!-- ── telecamere, una per stanza ───────────────────────────────────── -->
+  <g>
+    <rect x="120" y="640" width="290" height="128" rx="14" fill="#FFFFFF" stroke="#1F3864" stroke-width="2.5"/>
+    <rect x="150" y="676" width="76" height="44" rx="9" fill="#1F3864"/>
+    <circle cx="172" cy="698" r="11" fill="#F5F8FC"/><circle cx="204" cy="698" r="7" fill="#F5F8FC"/>
+    <text x="246" y="694" font-size="22" font-weight="bold" fill="#1F3864">Telecamera</text>
+    <text x="246" y="722" font-size="18" fill="#4A5568">cucina</text>
+  </g>
+  <g>
+    <rect x="920" y="640" width="290" height="128" rx="14" fill="#FFFFFF" stroke="#1F3864" stroke-width="2.5"/>
+    <rect x="950" y="676" width="76" height="44" rx="9" fill="#1F3864"/>
+    <circle cx="972" cy="698" r="11" fill="#F5F8FC"/><circle cx="1004" cy="698" r="7" fill="#F5F8FC"/>
+    <text x="1046" y="694" font-size="22" font-weight="bold" fill="#1F3864">Telecamera</text>
+    <text x="1046" y="722" font-size="18" fill="#4A5568">camera da letto</text>
+  </g>
+  <g opacity="0.55">
+    <rect x="920" y="200" width="290" height="150" rx="14" fill="#FFFFFF"
+          stroke="#1F3864" stroke-width="2.5" stroke-dasharray="9 7"/>
+    <text x="1065" y="262" font-size="23" font-weight="bold" fill="#1F3864" text-anchor="middle">+ altri dispositivi</text>
+    <text x="1065" y="294" font-size="18" fill="#4A5568" text-anchor="middle">una telecamera per stanza,</text>
+    <text x="1065" y="318" font-size="18" fill="#4A5568" text-anchor="middle">un secondo robot, sensori</text>
+  </g>
+
+  <!-- ── i collegamenti interni ───────────────────────────────────────── -->
+  <line x1="410" y1="286" x2="470" y2="412" stroke="#1F3864" stroke-width="2.5" marker-end="url(#freccia)"/>
+  <line x1="410" y1="700" x2="470" y2="578" stroke="#1F3864" stroke-width="2.5" marker-end="url(#freccia)"/>
+  <line x1="920" y1="700" x2="860" y2="578" stroke="#1F3864" stroke-width="2.5" marker-end="url(#freccia)"/>
+  <line x1="920" y1="286" x2="860" y2="412" stroke="#1F3864" stroke-width="2.5"
+        stroke-dasharray="9 7" marker-end="url(#freccia)"/>
+
+  <text x="690" y="838" font-size="19" fill="#4A5568" text-anchor="middle">
+    Ogni dispositivo dichiara che cosa sa fare. La piattaforma non contiene nulla
+  </text>
+  <text x="690" y="864" font-size="19" fill="#4A5568" text-anchor="middle">
+    di specifico per un modello: aggiungerne uno è scrivere un piccolo adattatore.
+  </text>
+
+  <!-- ── le due uscite dichiarate ─────────────────────────────────────── -->
+  <text x="1270" y="60" font-size="30" font-weight="bold" fill="#A6501E">Le due eccezioni</text>
+  <text x="1270" y="130" font-size="21" fill="#4A5568">Le sole cose che escono di casa.</text>
+
+  <g>
+    <rect x="1270" y="380" width="400" height="112" rx="14" fill="#FDF4EC" stroke="#A6501E" stroke-width="2.5"/>
+    <text x="1300" y="424" font-size="22" font-weight="bold" fill="#A6501E">Email di avviso</text>
+    <text x="1300" y="456" font-size="18" fill="#4A5568">con la fotografia allegata,</text>
+    <text x="1300" y="478" font-size="18" fill="#4A5568">a un familiare</text>
+  </g>
+  <g>
+    <rect x="1270" y="530" width="400" height="112" rx="14" fill="#FDF4EC" stroke="#A6501E" stroke-width="2.5"/>
+    <text x="1300" y="574" font-size="22" font-weight="bold" fill="#A6501E">Videochiamata</text>
+    <text x="1300" y="606" font-size="18" fill="#4A5568">verso un contatto,</text>
+    <text x="1300" y="628" font-size="18" fill="#4A5568">solo se richiesta</text>
+  </g>
+
+  <line x1="910" y1="450" x2="1264" y2="428" stroke="#A6501E" stroke-width="2.5" marker-end="url(#frecciaFuori)"/>
+  <line x1="910" y1="540" x2="1264" y2="576" stroke="#A6501E" stroke-width="2.5" marker-end="url(#frecciaFuori)"/>
+
+  <text x="1470" y="716" font-size="19" fill="#4A5568" text-anchor="middle">Tutto il resto — parlato,</text>
+  <text x="1470" y="742" font-size="19" fill="#4A5568" text-anchor="middle">immagini, note sulla persona,</text>
+  <text x="1470" y="768" font-size="19" fill="#4A5568" text-anchor="middle">modello linguistico —</text>
+  <text x="1470" y="794" font-size="19" font-weight="bold" fill="#1F3864" text-anchor="middle">non lascia l’abitazione.</text>
+
+  <!-- ── nota a piede ─────────────────────────────────────────────────── -->
+  <line x1="40" y1="908" x2="1670" y2="908" stroke="#D7DEE8" stroke-width="1.5"/>
+  <text x="40" y="942" font-size="18" fill="#7A8699">
+    Il rilevamento di presenza gira sul processore della telecamera: segnala «persona rilevata» senza trasmettere alcuna immagine.
+  </text>
+</svg>

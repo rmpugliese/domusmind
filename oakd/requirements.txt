@@ -1,0 +1,6 @@
+# Solo per questo agente, non per la piattaforma.
+#
+# È la ragione pratica per cui la OAK-D è un processo separato: depthai si
+# porta dietro un runtime intero, e non deve entrare nelle dipendenze della
+# piattaforma — che continua a girare con fastapi, uvicorn e pydantic e basta.
+depthai>=3.8

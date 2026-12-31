@@ -1,0 +1,48 @@
+[Unit]
+Description=DomusMind — agente delle telecamere EZVIZ del giardino
+Documentation=file:/home/roby/domusmind/ezviz/agente.py
+
+# I percorsi sono quelli del NUC di casa. Le EZVIZ sono le telecamere del
+# giardino: esistono solo in quell'installazione, e questa unit non ha senso
+# altrove. Se un giorno ne esistesse un'altra, i percorsi vanno riscritti.
+#
+# `network-online`, non il semplice `network`: l'agente apre due flussi RTSP
+# sulla LAN e manda il manifest alla piattaforma. Partire mentre la rete non
+# c'è ancora significa due errori al primo secondo, e nessuno li rileggerà.
+Wants=network-online.target
+After=network-online.target domusmind.service
+
+[Service]
+Type=simple
+User=roby
+Group=roby
+
+# **Non serve a trovare niente**, ed è qui solo per somigliare a oakd.service:
+# l'agente risale ai suoi file dal percorso del proprio sorgente — la
+# configurazione e il modello accanto a sé, il `.env` con i codici di verifica
+# nella cartella sopra. Nessuno dei tre dipende da questa riga.
+WorkingDirectory=/home/roby/domusmind/ezviz
+
+# **L'interprete dedicato, non `python3`.** opencv e ultralytics pesano più di
+# un gigabyte e non stanno nell'ambiente della piattaforma. È la stessa
+# separazione che domusmind.sh fa con PYTHON_EZVIZ, scritta per esteso perché
+# systemd non legge quello script.
+ExecStart=/home/roby/domusmind/ezviz/.venv/bin/python /home/roby/domusmind/ezviz/agente.py
+
+# Senza, i log arrivano al journal a blocchi e durante un guasto si leggono
+# minuti dopo il fatto.
+Environment=PYTHONUNBUFFERED=1
+
+# Più lungo che per la piattaforma: se a ripartire sono tutti insieme dopo un
+# blackout, l'agente deve trovare la piattaforma già in ascolto, e il modello
+# da caricare costa qualche secondo per conto suo.
+Restart=always
+RestartSec=10
+
+# **Niente --rileva**, come per la OAK-D e per la stessa ragione: una
+# telecamera che comincia a guardare la accende una persona. Qui vale doppio,
+# perché queste due guardano il giardino e i fotogrammi attraversano la rete
+# di casa per farsi riconoscere sul NUC.
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,82 @@
+# ─── Segreti ───────────────────────────────────────────────────────────────
+#
+# **La riga piu` importante del file.** I `.env` contengono le chiavi dei
+# servizi esterni e le credenziali di casa in chiaro. Quello che finisce su
+# GitHub ci resta anche dopo una cancellazione: viene copiato, indicizzato e
+# messo in cache da terzi. Un segreto spinto per sbaglio va considerato
+# **bruciato**, e l'unico rimedio vero e` cambiarlo, non toglierlo.
+.env
+.env.*
+!.env.esempio
+!*.env.esempio
+
+# Le configurazioni delle telecamere portano utenza, password e numero di
+# serie degli apparecchi.
+# Lo schema prende **qualunque coda**, non solo `.json`: una copia di
+# riserva chiamata `configurazione-2.json.casa-20261014` era sfuggita al
+# primo tentativo, e dentro c'era una chiave API vera di 43 caratteri.
+ezviz/configurazione*
+oakd/configurazione*
+
+# ─── Banche dati ───────────────────────────────────────────────────────────
+#
+# Non sono solo «dati»: la tabella `devices` contiene **la chiave API di ogni
+# dispositivo accoppiato**, e `interactions` contiene tutto quello che e`
+# stato detto in casa. Non e` materiale da repository.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ─── O.C.I.O. ──────────────────────────────────────────────────────────────
+#
+# Progetto a se`, escluso su richiesta.
+ocio/
+
+# ─── Ambienti e cache ──────────────────────────────────────────────────────
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.benchmarks/
+.registri/
+
+# ─── Android ───────────────────────────────────────────────────────────────
+build/
+.gradle/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# **Il modello Vosk della parola di richiamo (87 MB) non entra.**
+# E` materiale scaricato, non scritto qui, e si riprende da
+# alphacephei.com/vosk/models (vosk-model-small-it-0.22) scompattandolo in
+# questa stessa cartella. Senza di esso il Totem funziona ancora: si tocca e
+# risponde, solo non risponde piu` al proprio nome.
+android/totem/src/main/assets/modello-it/
+
+# ─── Contenuti e pacchetti ─────────────────────────────────────────────────
+#
+# I media caricati nella libreria di casa (219 MB, due file oltre i 50 MB che
+# GitHub comunque rifiuterebbe). Sono contenuti personali, non codice.
+platform/contenuti/
+platform/immagini/
+backup/apk/
+pacchetti/*.tar.gz
+
+# ─── Cache ─────────────────────────────────────────────────────────────────
+#
+# Si rigenerano da sole, e intanto contengono **le interrogazioni vere**: il
+# comune dove si abita e quelli vicini con le coordinate, le farmacie di
+# turno cercate, il meteo chiesto, l'oroscopo calcolato. Nessuna di queste e`
+# codice, e tutte insieme disegnano le abitudini di chi vive qui.
+tools/.cache_*.json
+
+# ─── Sistema ───────────────────────────────────────────────────────────────
+.DS_Store
+.claude/settings.local.json

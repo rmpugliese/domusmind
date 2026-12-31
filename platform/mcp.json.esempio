@@ -1,0 +1,61 @@
+{
+  "_nota": [
+    "Ogni voce avvia un server MCP come processo figlio.",
+    "",
+    "«ambito» dice dove finiscono i suoi strumenti. Tre gradini:",
+    "",
+    "  legge  → vanno davanti al modello e rispondono a voce. Meteo, farmacie,",
+    "           ricerca sul web, oroscopo.",
+    "  casa   → vanno davanti al modello anche se SCRIVONO, perché l'effetto",
+    "           resta dentro DomusMind, si disfa dicendo il contrario e si",
+    "           vede. Oggi: solo la lista della spesa.",
+    "  fuori  → scrivono fuori di casa e si usano SOLO dentro un piano scritto",
+    "           da una persona, come send_email.",
+    "",
+    "Le tre condizioni di «casa» valgono tutte e tre insieme. send_email cade",
+    "sulle prime due: un messaggio partito non torna. write_file cade sulla",
+    "terza: un file scritto male non protesta. Se un gradino non sa dire di no",
+    "a qualcosa non è un criterio, è un permesso con una spiegazione davanti —",
+    "ed è il motivo per cui «svuota la lista» NON c'è fra gli strumenti della",
+    "spesa: una lista svuotata non si ritrova dicendo il contrario.",
+    "",
+    "«sola_lettura»: true/false è la forma vecchia e continua a funzionare.",
+    "Vale legge e fuori.",
+    "",
+    "«strumenti»: se presente, SOLO questi vengono usati. Serve con i server",
+    "misti, che sono la norma: quello del filesystem espone read_file insieme",
+    "a write_file. Con ambito «casa» è quasi obbligatorio — è una persona che",
+    "garantisce per quegli strumenti uno per uno, e senza elenco garantirebbe",
+    "anche per quelli che il server aggiungerà fra sei mesi. La piattaforma lo",
+    "segnala nel registro.",
+    "",
+    "L'annotazione readOnlyHint dello strumento, quando c'è, può DECLASSARE ma",
+    "mai promuovere: un server «legge» che espone uno strumento marcato come",
+    "non-sola-lettura scende a «fuori», non a «casa». «Scrive» è tutto quello",
+    "che quell'annotazione dice, e non promette niente su dove."
+  ],
+  "server": [
+    {
+      "nome": "locale",
+      "comando": ["python3", "../tools/mcp_locale.py"],
+      "ambito": "legge"
+    },
+    {
+      "nome": "oroscopo",
+      "comando": ["python3", "../tools/mcp_oroscopo.py"],
+      "ambito": "legge"
+    },
+    {
+      "nome": "spesa",
+      "comando": ["python3", "../tools/mcp_spesa.py"],
+      "ambito": "casa",
+      "strumenti": ["spesa_aggiungi", "spesa_togli", "spesa_leggi"]
+    },
+    {
+      "nome": "documenti",
+      "comando": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/PERCORSO/DA/CAMBIARE"],
+      "ambito": "legge",
+      "strumenti": ["read_text_file", "list_directory", "search_files"]
+    }
+  ]
+}

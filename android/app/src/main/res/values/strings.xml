@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        "DomusMind" sostituisce "RoboBrain", che era un nome di lavoro e un
+        marchio già usato da altri (BAAI per dei modelli, robominds per una
+        piattaforma di controllo robot).
+
+        Il nome nuovo non parla di robot **di proposito**: i dispositivi di
+        questo sistema sono un robot mobile e delle telecamere, e domani
+        potrebbero essere dei sensori. Un nome che promette robot descriverebbe
+        male metà di quello che c'è già.
+
+        L'applicationId resta `it.agentifisici.temi`, costruito
+        sull'architettura e non sul nome: cambiare questa stringa non costa
+        nulla, cambiare l'applicationId significherebbe app nuova sul robot,
+        riaccoppiamento e configurazione persa.
+    -->
+    <string name="app_name">DomusMind</string>
+</resources>

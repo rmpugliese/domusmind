@@ -1,0 +1,8 @@
+{
+  "name": "domusmind-presentazione",
+  "private": true,
+  "description": "Genera il documento di presentazione di DomusMind",
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}

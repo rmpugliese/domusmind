@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Il riconoscimento vocale ha bisogno del microfono anche quando è tutto
+         sul dispositivo: l'audio non esce, ma qualcuno deve pur sentirlo. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Serve a **provare che non serve**: senza rete non si può distinguere un
+         riconoscimento locale da uno che ha fallito per mancanza di
+         connessione. La misura buona è con la rete disponibile e poi senza. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!--
+        Da targetSdk 30 Android nasconde a un'app le altre app installate, e
+        sintesi e riconoscimento vocale sono **altre app**: il motore TTS e il
+        servizio di riconoscimento vivono in pacchetti separati.
+
+        Senza queste due righe `isRecognitionAvailable()` risponde `false` e
+        `TextToSpeech` non trova nessun motore — su un telefono che li ha
+        entrambi. Sarebbe la misura sbagliata peggiore possibile: una funzione
+        dichiarata assente perché non l'abbiamo saputa cercare.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Black.NoTitleBar">
+
+        <activity
+            android:name=".MisureActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

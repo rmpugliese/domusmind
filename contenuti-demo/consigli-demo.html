@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Consigli per la demo</title>
+<style>
+/* Nessun font esterno: in aula la rete è ospite e filtrata. */
+:root {
+  --fondo: #f3f2ee; --carta: #ffffff; --inchiostro: #17242b; --tenue: #5c6a70;
+  --linea: #d9d7d1; --segnale: #b4541f; --buono: #2f6475; --buono-tenue: #e6eef0;
+  --testo: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #111a1e; --carta: #19252a; --inchiostro: #e9ebeb; --tenue: #95a4a9;
+    --linea: #2b383e; --segnale: #e08a4e; --buono: #6fa8b8; --buono-tenue: #1d2e34;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #111a1e; --carta: #19252a; --inchiostro: #e9ebeb; --tenue: #95a4a9;
+  --linea: #2b383e; --segnale: #e08a4e; --buono: #6fa8b8; --buono-tenue: #1d2e34;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--inchiostro); font-family: var(--testo);
+       font-size: 16px; line-height: 1.55; margin: 0; }
+.foglio { max-width: 42rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 30px 64px; }
+
+header h1 { font-size: clamp(1.7rem, 5vw, 2.2rem); font-weight: 600;
+            letter-spacing: -0.015em; margin: 0 0 6px; text-wrap: balance; }
+header .sotto { color: var(--tenue); margin: 0; font-size: 1rem; }
+header .quando { display: inline-block; margin-top: 14px; font-size: 0.78rem;
+  font-family: var(--mono); color: var(--tenue);
+  border: 1px solid var(--linea); border-radius: 999px; padding: 2px 10px; }
+
+h2 { font-size: 1.15rem; font-weight: 600; margin: 34px 0 2px;
+     padding-top: 18px; border-top: 1px solid var(--linea); }
+h2 .n { font-family: var(--mono); font-size: 0.8rem; color: var(--buono);
+        margin-right: 8px; }
+h2 + p.intro { color: var(--tenue); margin: 0 0 14px; font-size: 0.95rem; }
+
+p { margin: 0 0 12px; }
+ul { margin: 0 0 14px; padding-left: 1.15rem; }
+li { margin-bottom: 7px; }
+li::marker { color: var(--tenue); }
+
+.scheda { background: var(--carta); border: 1px solid var(--linea);
+          border-radius: 9px; padding: 13px 15px; margin: 0 0 14px; }
+.scheda.chiave { border-left: 3px solid var(--segnale); }
+.scheda h3 { font-size: 0.97rem; margin: 0 0 6px; font-weight: 600; }
+.scheda p:last-child, .scheda ul:last-child { margin-bottom: 0; }
+
+.coppia { display: grid; gap: 12px; margin-bottom: 16px; }
+@media (min-width: 34rem) { .coppia { grid-template-columns: 1fr 1fr; } }
+.coppia .si, .coppia .no { background: var(--carta); border: 1px solid var(--linea);
+  border-radius: 9px; padding: 12px 14px; font-size: 0.93rem; }
+.coppia .si { border-top: 3px solid var(--buono); }
+.coppia .no { border-top: 3px solid var(--segnale); }
+.coppia strong { display: block; margin-bottom: 5px; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.05em; }
+.coppia .si strong { color: var(--buono); }
+.coppia .no strong { color: var(--segnale); }
+
+dl { margin: 0; }
+dt { font-weight: 600; margin-top: 13px; }
+dt:first-child { margin-top: 0; }
+dd { margin: 3px 0 0; color: var(--tenue); font-size: 0.94rem; }
+
+code { font-family: var(--mono); font-size: 0.86em; background: var(--buono-tenue);
+       padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.tempo { font-family: var(--mono); font-weight: 600; color: var(--segnale); }
+
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--linea);
+         color: var(--tenue); font-size: 0.87rem; }
+
+@media print {
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .foglio { max-width: none; padding: 0; }
+  .scheda, .coppia .si, .coppia .no { background: #fff; border-color: #bbb;
+    break-inside: avoid; }
+  h2 { break-after: avoid; }
+  .tempo { color: #000; }
+}
+</style>
+</head>
+<body>
+<div class="foglio">
+
+<header>
+  <h1>Consigli per la demo</h1>
+  <p class="sotto">Non su come funziona il sistema — quello lo sapete. Su come si
+  mostra a qualcuno che lo vede per la prima volta, e su cosa fare quando
+  qualcosa non va come previsto.</p>
+  <span class="quando">13 novembre 2026</span>
+</header>
+
+<h2><span class="n">1</span>Mezz'ora prima</h2>
+<p class="intro">Quasi tutte le demo che vanno male, vanno male per qualcosa che
+si poteva controllare prima.</p>
+
+<ul>
+  <li><strong>Decidete chi fa cosa.</strong> Uno parla, uno guida il cruscotto.
+  Mai in due sulla stessa tastiera, e mai la stessa persona che spiega e che
+  cerca un pulsante.</li>
+  <li><strong>Il robot alla base</strong>, e fategli fare un giro di prova. Dopo
+  un riavvio non sa dove si trova, e il primo spostamento è il più fragile.</li>
+  <li><strong>Il rilevamento della telecamera acceso.</strong> Riparte spento
+  ogni volta che l'agente si riavvia: se ve ne dimenticate, la caduta non viene
+  vista e sembra che niente funzioni.</li>
+  <li><strong>Guardate cosa può partire da solo.</strong> Ci sono orari
+  programmati: se uno cade in mezzo alla demo, il robot pianta quello che sta
+  facendo e se ne va. Non è un guasto, ma davanti al pubblico sembra tale.</li>
+  <li><strong>Una prova completa</strong>, con la caduta vera. Se non l'avete
+  fatta oggi, non sapete se oggi funziona.</li>
+</ul>
+
+<h2><span class="n">2</span>Mostrate, poi spiegate</h2>
+<p class="intro">È l'errore più comune e il più facile da evitare.</p>
+
+<div class="coppia">
+  <div class="no"><strong>no</strong>
+  «Adesso vi faccio vedere il sistema di rilevamento cadute. La telecamera usa
+  una rete neurale che stima la profondità e confronta la posizione della
+  persona con un piano calibrato, e se la condizione persiste…» — e intanto
+  nessuno guarda più il robot.</div>
+  <div class="si"><strong>sì</strong>
+  Vi sdraiate. Aspettate in silenzio. Il robot parte da solo, arriva, chiede
+  «va tutto bene?». <em>Poi</em> spiegate cosa è successo, mentre il robot
+  torna alla base.</div>
+</div>
+
+<p>Quello che si vede non va raccontato. Il racconto serve per le cose che non
+si vedono: perché ci mette dieci secondi, dove finiscono le fotografie, chi
+decide cosa.</p>
+
+<h2><span class="n">3</span>I tempi veri, detti prima</h2>
+<p class="intro">Un'attesa annunciata è una caratteristica. La stessa attesa non
+annunciata sembra un blocco, e qualcuno comincia a premere cose.</p>
+
+<dl>
+  <dt><span class="tempo">10-12 secondi</span> — dalla caduta all'allarme</dt>
+  <dd>La telecamera deve vedere la condizione <em>durare</em>: uno scarto di
+  misura non dura dieci secondi, e chi si china a raccogliere qualcosa nemmeno.
+  Ditelo mentre siete a terra: «adesso sta contando».</dd>
+
+  <dt><span class="tempo">20 secondi</span> — per rispondere a una domanda</dt>
+  <dd>Dopo, il robot considera che non ci sia nessuno. Non è tanto: se state
+  zitti perché volete far vedere cosa succede, fatelo di proposito e ditelo.</dd>
+
+  <dt><span class="tempo">10 minuti</span> — fra una caduta e la successiva</dt>
+  <dd>La regola non riparte per dieci minuti, per non lanciare sei piani di
+  fila sulla stessa persona a terra. Se volete rifare la caduta davanti al
+  pubblico, va abbassata <strong>prima</strong>, non durante.</dd>
+
+  <dt><span class="tempo">a passo d'uomo</span> — il robot che cammina</dt>
+  <dd>Non correte accanto a lui e non precedetelo. Quei venti secondi di
+  tragitto sono il momento giusto per spiegare, non un vuoto da riempire
+  camminando.</dd>
+</dl>
+
+<h2><span class="n">4</span>Come si parla al robot</h2>
+
+<ul>
+  <li><strong>Toccate lo schermo invece di chiamarlo.</strong> Il microfono si
+  apre con la parola di richiamo o con un tocco. Il riconoscimento della parola
+  non è affidabile in una stanza con gente che parla: davanti al pubblico, il
+  tocco è certo.</li>
+  <li><strong>Aspettate che abbia finito la domanda.</strong> Rispondere sopra
+  la sua voce era il difetto numero uno fino a tre giorni fa; adesso vi ignora,
+  il che va bene ma non vi fa avanzare.</li>
+  <li><strong>Una frase corta, poi silenzio.</strong> «Sì.» «No.» «Va tutto
+  bene.» Le frasi lunghe si riconoscono peggio, e il rumore di fondo di una
+  sala con venti persone non aiuta.</li>
+  <li><strong>Non ripetete il comando se non risponde.</strong> Guardate il
+  cruscotto: lì c'è scritto se ha sentito, se ha preso l'ordine, e a che punto
+  è. Ripetere crea due piani sovrapposti.</li>
+</ul>
+
+<h2><span class="n">5</span>Dite anche quello che non fa</h2>
+<p class="intro">È la parte che fa la differenza fra una dimostrazione e una
+réclame — e con questo pubblico, è anche quella che vi fa guadagnare
+credibilità.</p>
+
+<div class="scheda chiave">
+  <h3>La telecamera riconosce una postura, non una caduta</h3>
+  <p>Vede una persona distesa in basso. Non sa se è caduta, se si è sdraiata,
+  se sta facendo ginnastica. Per questo il robot <strong>va a chiedere</strong>
+  invece di chiamare un'ambulanza: la verifica la fa un essere umano, sempre.</p>
+</div>
+
+<div class="scheda chiave">
+  <h3>Il robot non decide niente</h3>
+  <p>Esegue piani scritti da una persona, un passo dopo l'altro, e ogni passo è
+  leggibile. Il modello linguistico serve a capire cosa gli viene chiesto e a
+  rispondere a voce — <strong>non può muovere il robot né aprire un
+  cassetto</strong>. Quelle sono capacità che non gli sono state date.</p>
+</div>
+
+<div class="scheda chiave">
+  <h3>Non è un dispositivo medico</h3>
+  <p>Non diagnostica, non monitora parametri vitali, non sostituisce nessuno.
+  È un paio di occhi in più che chiama una persona vera.</p>
+</div>
+
+<h2><span class="n">6</span>La privacy è metà del progetto</h2>
+<p class="intro">Qualcuno lo chiederà. Conviene arrivarci prima voi: dimostra
+che ci avete pensato in fase di progetto e non dopo la domanda scomoda.</p>
+
+<ul>
+  <li><strong>Le immagini non escono di casa.</strong> Restano sul disco della
+  piattaforma, che sta nella struttura. Niente servizi esterni, niente
+  caricamenti.</li>
+  <li><strong>Consenso per stanza.</strong> Senza il consenso registrato, per
+  quella stanza non ci sono né immagini né archivio — non sono nascoste, non
+  vengono proprio mostrate a nessuno.</li>
+  <li><strong>Le fotografie non si vedono in elenco.</strong> Si aprono una per
+  volta, apposta: un monitor di sala è visibile a chiunque passi.</li>
+  <li><strong>Ogni apertura resta scritta</strong>, col nome di chi l'ha fatta e
+  l'ora. «Chi ha guardato quella foto» è una domanda che deve avere una
+  risposta.</li>
+  <li><strong>Il codice del cassetto non viaggia in chiaro</strong>, e il robot
+  non lo conosce.</li>
+</ul>
+
+<h2><span class="n">7</span>Quando qualcosa non va</h2>
+<p class="intro">Succederà. Un guasto gestito bene fa più impressione di una
+demo liscia — perché mostra che conoscete il sistema invece di aver imparato
+una sequenza a memoria.</p>
+
+<ul>
+  <li><strong>Non fate finta di niente e non accelerate.</strong> Fermatevi,
+  dite cosa doveva succedere e cosa invece è successo.</li>
+  <li><strong>Guardate il cruscotto, non il robot.</strong> Il robot non vi dice
+  perché; il cruscotto sì — c'è scritto se l'ordine è arrivato, se è partito, e
+  come è finito.</li>
+  <li><strong>«Ferma il robot» funziona sempre</strong>, anche se non vi sente.
+  È sul cruscotto e non dipende dal microfono. Se il robot sta facendo una cosa
+  sbagliata, quello è il pulsante.</li>
+  <li><strong>Non improvvisate una videochiamata.</strong> Chiamare qualcuno che
+  non risponde davanti a venti persone dura trenta secondi di silenzio. Se la
+  mostrate, l'altra persona dev'essere d'accordo e col telefono in mano.</li>
+  <li><strong>Non promettete quello che non avete provato oggi.</strong> «Questo
+  lo stiamo ancora sistemando» è una frase che potete dire ed è vera.</li>
+</ul>
+
+<h2><span class="n">8</span>Le domande che arriveranno</h2>
+
+<dl>
+  <dt>«E se cade di notte e non risponde nessuno?»</dt>
+  <dd>Il robot chiede, e se non arriva risposta riprova. Dopo i tentativi fa
+  una fotografia e la manda per email a chi è di turno. Non decide da solo che
+  è successo qualcosa di grave: porta a una persona abbastanza per capirlo.</dd>
+
+  <dt>«Funziona al buio?»</dt>
+  <dd>La profondità sì, il riconoscimento della persona peggiora. Misurato:
+  confidenza <code>0,94</code> con buona luce contro <code>0,60-0,68</code> di
+  sera. È un limite vero e va detto, non nascosto.</dd>
+
+  <dt>«Chi può guardare le immagini?»</dt>
+  <dd>Chi ha un account nominale, e resta scritto. Mostrate il registro delle
+  aperture: è più convincente di qualunque rassicurazione.</dd>
+
+  <dt>«Il robot può investire qualcuno?»</dt>
+  <dd>Ha i suoi sensori di ostacolo e si ferma. Ma la risposta onesta è che va
+  in posti noti su una mappa fatta da una persona, non gira per conto suo.</dd>
+
+  <dt>«Quanto ci avete messo?» / «L'avete fatto voi?»</dt>
+  <dd>Dite come è andata davvero, compresi i difetti trovati e corretti. Un
+  progetto con una storia è più credibile di uno che sembra uscito perfetto.</dd>
+</dl>
+
+<h2><span class="n">9</span>Una cosa sola, se dovete ricordarne una</h2>
+<div class="scheda chiave">
+  <p><strong>Il momento più forte della demo è il silenzio</strong> fra quando vi
+  sdraiate e quando il robot si muove. Dieci secondi in cui non succede niente e
+  tutti guardano.</p>
+  <p>Non riempiteli. Non spiegate, non scherzate, non controllate lo schermo.
+  Lasciate che il robot parta da solo davanti a loro: è l'unica cosa, in tutta
+  la dimostrazione, che nessuno si aspetta.</p>
+</div>
+
+<footer>
+  Scritto dopo le prove del 10, 11 e 12 novembre 2026. I tempi e i numeri citati
+  sono misurati su questo impianto, non stimati.
+</footer>
+
+</div>
+</body>
+</html>

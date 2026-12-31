@@ -1,0 +1,41 @@
+{
+  "server": [
+    {
+      "nome": "locale",
+      "comando": [
+        "python3",
+        "../tools/mcp_locale.py"
+      ],
+      "sola_lettura": true
+    },
+    {
+      "nome": "web",
+      "comando": [
+        "python3",
+        "../tools/mcp_web.py"
+      ],
+      "sola_lettura": true
+    },
+    {
+      "nome": "oroscopo",
+      "comando": [
+        "python3",
+        "../tools/mcp_oroscopo.py"
+      ],
+      "sola_lettura": true
+    },
+    {
+      "nome": "spesa",
+      "comando": [
+        "python3",
+        "../tools/mcp_spesa.py"
+      ],
+      "ambito": "casa",
+      "strumenti": [
+        "spesa_aggiungi",
+        "spesa_togli",
+        "spesa_leggi"
+      ]
+    }
+  ]
+}

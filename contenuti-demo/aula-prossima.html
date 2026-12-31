@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aula — la prossima volta</title>
+<style>
+/* Nessun font esterno: in aula la rete è ospite e filtrata. */
+:root {
+  --fondo: #f2f1ed; --carta: #ffffff; --inchiostro: #16252c; --tenue: #5d6b70;
+  --linea: #d7d5cf; --segnale: #b4541f; --fatto: #2f6475; --fatto-tenue: #e7eef0;
+  --allarme-fondo: #fcf2ea;
+  --testo: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #10191d; --carta: #182429; --inchiostro: #e8eaea; --tenue: #93a3a8;
+    --linea: #2a383e; --segnale: #e08a4e; --fatto: #6fa8b8; --fatto-tenue: #1d2e34;
+    --allarme-fondo: #2a1f18; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #10191d; --carta: #182429; --inchiostro: #e8eaea; --tenue: #93a3a8;
+  --linea: #2a383e; --segnale: #e08a4e; --fatto: #6fa8b8; --fatto-tenue: #1d2e34;
+  --allarme-fondo: #2a1f18; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--inchiostro); font-family: var(--testo);
+       font-size: 16px; line-height: 1.5; margin: 0; }
+.foglio { max-width: 44rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px; }
+
+header h1 { font-size: clamp(1.6rem, 5vw, 2.1rem); font-weight: 600;
+            letter-spacing: -0.015em; margin: 0 0 4px; text-wrap: balance; }
+header p { color: var(--tenue); margin: 0; font-size: 0.95rem; }
+header .quando { display: inline-block; margin-top: 12px; font-size: 0.78rem;
+  font-family: var(--mono); color: var(--tenue);
+  border: 1px solid var(--linea); border-radius: 999px; padding: 2px 10px; }
+
+.gia-fatto { margin-top: 18px; background: var(--fatto-tenue); border-radius: 8px;
+  padding: 12px 14px; font-size: 0.9rem; }
+.gia-fatto strong { display: block; margin-bottom: 4px; }
+.gia-fatto ul { margin: 0; padding-left: 1.1rem; color: var(--tenue); }
+
+.avanzamento { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--fondo); padding-block: 10px; margin-block: 20px 4px;
+  border-bottom: 1px solid var(--linea); display: flex; align-items: center;
+  gap: 12px; flex-wrap: wrap; }
+body::before { content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); background: var(--fondo); z-index: 11; }
+.barra { flex: 1 1 140px; min-width: 0; height: 6px; background: var(--linea);
+         border-radius: 3px; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: var(--fatto); transition: width .2s; }
+.conteggio { font-family: var(--mono); font-size: 0.85rem; color: var(--tenue);
+             font-variant-numeric: tabular-nums; }
+button.azzera { font: inherit; font-size: 0.82rem; color: var(--tenue); background: none;
+  border: 1px solid var(--linea); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+button.azzera:hover { color: var(--inchiostro); }
+
+section { margin-top: 30px; }
+.fascia { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 3px; }
+.fascia h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.lettera { font-family: var(--mono); font-size: 0.8rem; color: var(--fatto);
+           border: 1px solid var(--fatto); border-radius: 4px; padding: 1px 7px; flex: none; }
+section > .guida { font-size: 0.93rem; color: var(--tenue); margin: 0 0 12px; }
+
+ol.voci { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+li.voce { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px;
+  padding: 11px 13px; display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+li.voce.trappola { border-left: 3px solid var(--segnale); background: var(--allarme-fondo); }
+li.voce.spuntata { background: var(--fatto-tenue); border-color: transparent; }
+li.voce.spuntata .cosa { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--tenue); }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--fatto);
+  cursor: pointer; flex: none; }
+label { cursor: pointer; min-width: 0; }
+.cosa { font-weight: 500; display: block; }
+.perche { color: var(--tenue); font-size: 0.88rem; margin-top: 3px; display: block; }
+.marchio { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--segnale); display: inline-block; margin-top: 4px; }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--fatto-tenue);
+  padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+li.voce.spuntata code, li.voce.trappola code { background: transparent; border: 1px solid var(--linea); }
+
+dl.guasti { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl.guasti dt { font-weight: 600; }
+dl.guasti dd { margin: 3px 0 0; color: var(--tenue); font-size: 0.93rem; }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--linea);
+         color: var(--tenue); font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .barra i { transition: none; } }
+
+@media print {
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .avanzamento, button.azzera { display: none; }
+  .foglio { max-width: none; padding: 0; }
+  li.voce, section, .gia-fatto { break-inside: avoid; background: #fff; border-color: #bbb; }
+  li.voce.trappola { border-left: 3px solid #000; }
+  .gia-fatto { border: 1px solid #bbb; }
+  .fascia h2 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="foglio">
+
+<header>
+  <h1>Aula — la prossima volta</h1>
+  <p>Prima si porta in aula la finestra a dieci secondi, poi la demo in ordine di importanza, poi le decisioni rimaste. Il bordo arancione segna le <strong>trappole</strong>.</p>
+  <span class="quando">dall'11 novembre 2026</span>
+
+  <div class="gia-fatto">
+    <strong>Già fatto il 10 novembre — non rifarlo</strong>
+    <ul>
+      <li>App nuova installata sul robot d'aula, manifest riaccettato: 23 capacità, 4 luoghi, cassetto compreso</li>
+      <li>Contatto <code>Niccolò-Sabadin</code> verificato: il piano lo scrive identico alla rubrica</li>
+      <li>Comandi 15 e 17 chiusi — i comandi aperti sono zero</li>
+      <li>Regola «Persona a terra» attiva, compito delle 08:00 attivo</li>
+      <li>«Accoglienza in reception»: tolto <code>attendi_persona</code>, da 33 passi a 32</li>
+      <li>Piattaforma e O.C.I.O. identiche al Mac, 66 file su 66</li>
+      <li><strong>Le tre correzioni dell'app provate sul campo</strong>: parlargli sopra mentre fa la domanda, parlargli sopra mentre parla, e l'annuncio «siamo arrivati in…» che dentro un piano non c'è più</li>
+    </ul>
+    <strong style="margin-top:10px">Provato a casa il 12 novembre — qui resta da rifare</strong>
+    <ul>
+      <li><strong>La catena intera della caduta</strong>: telecamera → regola → robot che parte da solo → «Va tutto bene?» → risposta → ritorno alla base. 90 secondi, tutti i passi riusciti</li>
+      <li><strong>La finestra a dieci secondi</strong>, misurata tre volte: <code>da_secondi: 9</code></li>
+      <li><strong>Il pavimento ritarato</strong>: pendenza da 0,25 a <code>0,177</code>, 241 campioni su 2,8 m — e la quota della caduta è passata da <code>0,50</code> (sul filo) a <code>0,85-0,93</code></li>
+      <li><strong>I comandi divisi per dispositivo</strong>, e «Tara Pavimento» chiesta al robot adesso viene rifiutata invece di restare appesa</li>
+    </ul>
+  </div>
+</header>
+
+<div class="avanzamento">
+  <div class="barra"><i id="riempimento"></i></div>
+  <span class="conteggio" id="conteggio">0 / 0</span>
+  <button class="azzera" id="azzera" type="button">Azzera</button>
+</div>
+
+<div id="blocchi"></div>
+
+<section>
+  <div class="fascia"><h2>Se qualcosa non va</h2></div>
+  <p class="guida">Sono i guasti già visti sul campo, con la causa vera accanto.</p>
+  <dl class="guasti" id="guasti"></dl>
+</section>
+
+<footer>
+  Le spunte restano su questo dispositivo, in questo browser.
+</footer>
+
+</div>
+
+<script>
+const BLOCCHI = [
+  ["A", "Portare in aula gli sviluppi del 12 novembre", "Otto file: la finestra a dieci secondi, i comandi divisi per dispositivo, il rifiuto di quello che un dispositivo non sa fare, l'archivio che scrive chi ha scattato, l'icona. Il database e il <code>.env</code> dell'aula non si toccano.", [
+    ["Lanciare <code>./tools/porta-in-aula.sh</code>", "Copia gli otto file e <strong>riverifica gli hash sul posto</strong>. Con <code>--prova</code> stampa solo l'elenco senza copiare niente. Non fa rsync di tutto il progetto apposta: porterebbe via i piani dell'aula insieme al database.", false],
+    ["Riavviare tutti e tre <strong>con <code>ssh -t</code></strong>", "<code>ssh -t corsoai@10.103.22.56 'sudo systemctl restart domusmind ocio oakd'</code>. Senza <code>-t</code> il <code>sudo</code> non ha un terminale per chiedere la password: il comando esce in silenzio e i servizi restano quelli di prima.", true],
+    ["Controllare che siano ripartiti <em>davvero</em>", "Confrontare i <code>MainPID</code> con quelli di prima. <code>is-active</code> dice <code>active</code> anche per un processo di dodici giorni fa che non si è mai fermato: non prova niente.", true],
+    ["Riaccendere il rilevamento <em>dopo</em> il riavvio", "L'agente parte sempre con la telecamera spenta: nell'unità non c'è <code>--rileva</code>, e dentro al programma la prima riga è <code>self.attiva = False</code>. «Accendi il rilevamento» sulla OAK-D dal cruscotto, o la caduta non verrà vista e sembrerà che la modifica abbia rotto tutto.", true],
+    ["<strong>Ritarare il pavimento dell'aula</strong>", "La pendenza è per montaggio: quella di casa (0,177) non vale lì. «Tara Pavimento» sulla OAK-D, poi camminare <strong>in piedi</strong> trenta secondi, anche a tre o quattro metri — servono almeno due metri di escursione o fallisce dicendo «tutti fra X e Y cm». E non sdraiarsi durante: sporca la misura.", true],
+    ["Rinascondere i pulsanti in O.C.I.O.", "La scelta sta nel database di O.C.I.O., che è per installazione: in aula i pulsanti tornano tutti. Amministrazione → «Cosa si offre nel cruscotto» → via «Manda la mappa» e «Accendi il rilevamento → Temi» (quello della OAK-D si tiene).", false],
+    ["Cronometrare una caduta vera", "L'allarme deve arrivare in <strong>10-12 secondi</strong>: la finestra si riempie al 90% prima di contare, quindi dieci netti non si vedranno mai. A casa, dopo la taratura: <code>quota 0.85</code> e <code>0.93</code>, lontanissime dalla soglia di 0,5.", false],
+    ["Guardare se tornano i «rilevamento incerto»", "Il minimo di campioni è sceso da 40 a 20 insieme alla finestra, quindi non dovrebbero aumentare. A casa ne è uscito uno solo, con 7 campioni su 20 — lì la telecamera vedeva davvero pochissimo, non è il rapporto sbagliato.", true]
+  ]],
+
+  ["B", "Le prove della demo, in ordine", "Dalla più importante alla meno. Se il tempo finisce, finisce dal fondo: si perde il filtro sugli eventi, non la caduta.", [
+    ["<strong>La caduta</strong> — sdraiarsi e lasciar fare", "Caduta → regola → il robot parte da solo → chiede → se nessuno risponde fotografa. È il cuore, ed è anche la prova del blocco A: si fanno insieme.", true],
+    ["«Vai a vedere» a mano, tutti e tre i rami", "Rispondendo «sì», rispondendo «no», e <strong>senza rispondere</strong>. Il ramo del silenzio — tre tentativi poi la foto — è quello che si mostra al pubblico.", false],
+    ["«Accoglienza in reception», e fermarlo col pulsante", "Adesso arriva e chiede subito: chi risponde dev'essere già lì, o arrivarci entro venti secondi. Mentre cambia stanza, premere <strong>Ferma il robot</strong> su O.C.I.O.: deve rispondere senza errore e il comando deve risultare concluso.", true],
+    ["La conversazione: il tempo, le farmacie di turno, una domanda libera", "È la parte che nessuno si aspetta da un robot, e non va data per scontata.", false],
+    ["«Consegna farmaci» — il cassetto", "Va in farmacia, chiede i farmaci per il signor Rossi, aspetta che il cassetto si richiuda, li porta in stanza. Serve il <strong>codice dei cassetti impostato sul robot</strong>.", true],
+    ["«Chiama il medico» — la videochiamata", "Serve qualcuno che risponda, deciso prima. Improvvisare una chiamata a cui nessuno risponde è peggio che saltarla.", true],
+    ["«Guarda adesso» dalla mappa", "Una fotografia senza muovere il robot. Tocca telecamera, consenso e archivio insieme, in venti secondi.", false],
+    ["Il compito delle 08:00", "Spostare l'ora a due minuti avanti e aspettare insieme. È l'unico momento che non si mostra a comando.", false],
+    ["Conservazione e filtro «Cadute»", "Le due durate e il filtro sugli eventi. Da far notare: dice quante righe sta per portare via <em>prima</em> che tu prema Salva.", false]
+  ]],
+
+  ["C", "Le decisioni ancora aperte", "Non sono prove: sono cose da decidere una volta, e finché non sono decise tornano fuori ogni volta.", [
+    ["Il compito delle 08:00 <strong>il giorno della demo</strong>", "Scatta tutti i giorni. L'11 novembre è partito da solo alle 8 in punto: se la demo è di mattina presto, il robot pianta lì quello che sta facendo e se ne va a chiedere delle medicine. O lo sposti, o lo spegni quella mattina.", true],
+    ["«Visita guidata» e «C'è qualcuno in stanza»", "La prima chiede «Cosa vuoi sapere?» tre volte e aspetta: col microfono che abbiamo, si pianta. La seconda è la versione acerba di «Vai a vedere». Tenerle significa avere due bottoni che in demo non si premono.", true],
+    ["L'innesco d'ascolto a presenza", "Adesso è spento: nel registro si legge <code>presenza: innesco d'ascolto spento nella configurazione</code>. Acceso, il robot apre il microfono quando qualcuno gli si avvicina — e «ferma» funzionerebbe senza toccare lo schermo.", false],
+    ["<strong>L'adb aperto via wifi sui due robot</strong>", "Chiunque sia sulla stessa rete può installare quello che vuole sul robot, senza password. In aula la porta si è chiusa da sola a un riavvio e si è riaperta a mano. Prima di una demo pubblica va chiusa.", true],
+    ["«Visita guidata»: cancellarla", "Provata a casa il 12 novembre: <code>interrotto: nessuna risposta in 20s</code>. Chiede «Cosa vuoi sapere?» e aspetta una risposta che il microfono non raccoglie. In demo non la premerai mai: o si riscrive, o si toglie di mezzo.", true],
+    ["<strong>Il luogo delle fotografie</strong>", "Le foto non portano con sé dove sono state scattate: l'archivio adesso scrive <em>chi</em> le ha scattate, che è l'unica cosa vera. Perché scriva il posto serve che il robot lo mandi al momento dello scatto — tre programmi e un APK nuovo. Da fare dopo la demo, non prima.", false]
+  ]]
+];
+
+const GUASTI = [
+  ["Ho riavviato il servizio e non è cambiato niente",
+   "Due cause, viste tutte e due l'11 novembre nello stesso pomeriggio. <strong>Una:</strong> <code>sudo</code> dentro un <code>ssh</code> senza <code>-t</code> non ha un terminale per chiedere la password, il comando esce in silenzio e il processo vecchio continua a girare. <strong>Due:</strong> è stata riavviata l'unità sbagliata — l'agente telecamera è <code>oakd</code>, non <code>domusmind ocio</code>. Si smaschera con <code>systemctl show oakd -p MainPID --value</code> e l'ora di avvio, mai con <code>is-active</code>, che dice <code>active</code> anche per il processo di dodici giorni fa."],
+  ["Il robot arriva ma il piano non va avanti",
+   "Un esito perso per un buco di rete. Dal 10 novembre il robot riprova quattro volte, a 2, 4 e 8 secondi — ma se succede lo stesso, premere <strong>Ferma il robot</strong> su O.C.I.O. e rilanciare. Nel registro si riconosce da <code>esito non riferito: irraggiungibile</code>."],
+  ["Il robot non si ferma quando dico «ferma»",
+   "Il microfono non era aperto. Si apre con la parola di richiamo o <strong>toccando lo schermo</strong>, e il rilevatore di temi non sente sempre. Tocca lo schermo e poi parla. Il pulsante del cruscotto è la via che non dipende dall'orecchio."],
+  ["Compare «non riesco a dire se qualcuno è a terra»",
+   "Il messaggio dice di controllare il collegamento e <strong>quasi sempre il collegamento non c'entra</strong>: il 30 ottobre la telecamera era su USB3 a 5 Gbit/s senza un errore di bus. Il rilevatore perde la persona, non la telecamera i fotogrammi. Sdraiarsi in un altro punto, più lontano dai bordi dell'inquadratura."],
+  ["«Contatto sconosciuto» quando chiama",
+   "Tre cause diverse dietro un messaggio solo: il contatto non esiste, l'invito non è stato accettato, oppure <strong>la piattaforma ha una lista vecchia</strong>. Riavviare l'app, rileggere i nomi dalla pagina del dispositivo, copiare quello esatto."],
+  ["Il robot dice di non sapere dov'è",
+   "Si è disorientato, e succede sempre dopo un riavvio dell'app. Mandarlo alla base: si riorienta in meno di un minuto. Non spegnerlo."],
+  ["La caduta non fa partire il robot una seconda volta",
+   "Non è un guasto: la regola ha <strong>dieci minuti di pausa</strong> fra uno scatto e l'altro, contati da quando scatta — non da quando il piano finisce. Serve a non far partire sei piani di fila per una persona sola a terra. La telecamera intanto ripete l'evento ogni due minuti, e nel registro si vede. Se in demo serve rifarla subito, la pausa va abbassata <em>prima</em>: le regole si creano e si cancellano, non si modificano."],
+  ["Un ordine resta «in corso» per sempre",
+   "Dal 12 novembre non dovrebbe più succedere da O.C.I.O.: la piattaforma rifiuta quello che il dispositivo non sa fare, e i pulsanti vanno al dispositivo giusto. Se ricapita, la riga si chiude solo nel database — non c'è ancora un modo dall'interfaccia."],
+  ["L'adb dice <code>offline</code> ma la porta risponde",
+   "È il server adb locale sul Mac, non il robot — tipicamente un tunnel vecchio rimasto aperto. <code>adb kill-server</code>, poi <code>adb connect</code> di nuovo."]
+];
+
+const CHIAVE = "aula-prossima-v2";
+let stato = {};
+try { stato = JSON.parse(localStorage.getItem(CHIAVE) || "{}"); } catch (e) { stato = {}; }
+function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) {} }
+
+function aggiorna() {
+  const tutte = document.querySelectorAll('input[type="checkbox"]');
+  const fatte = document.querySelectorAll('input[type="checkbox"]:checked').length;
+  document.getElementById("conteggio").textContent = fatte + " / " + tutte.length;
+  document.getElementById("riempimento").style.width =
+    (tutte.length ? (fatte / tutte.length) * 100 : 0) + "%";
+}
+
+const contenitore = document.getElementById("blocchi");
+BLOCCHI.forEach(([lettera, titolo, guida, voci], b) => {
+  const sez = document.createElement("section");
+  sez.innerHTML = '<div class="fascia"><span class="lettera">' + lettera + '</span>' +
+    '<h2>' + titolo + '</h2></div>' +
+    (guida ? '<p class="guida">' + guida + '</p>' : '');
+  const ol = document.createElement("ol");
+  ol.className = "voci";
+  voci.forEach(([cosa, perche, trappola], i) => {
+    const id = "a" + b + "-" + i;
+    const li = document.createElement("li");
+    li.className = "voce" + (trappola ? " trappola" : "");
+    li.innerHTML = '<input type="checkbox" id="' + id + '">' +
+      '<label for="' + id + '"><span class="cosa">' + cosa + '</span>' +
+      (perche ? '<span class="perche">' + perche + '</span>' : '') +
+      (trappola ? '<span class="marchio">trappola</span>' : '') + '</label>';
+    ol.appendChild(li);
+    const casella = li.querySelector("input");
+    casella.checked = !!stato[id];
+    li.classList.toggle("spuntata", casella.checked);
+    casella.addEventListener("change", () => {
+      stato[id] = casella.checked;
+      li.classList.toggle("spuntata", casella.checked);
+      salva(); aggiorna();
+    });
+  });
+  sez.appendChild(ol);
+  contenitore.appendChild(sez);
+});
+
+const guasti = document.getElementById("guasti");
+GUASTI.forEach(([quando, cosa]) => {
+  const dt = document.createElement("dt");
+  dt.innerHTML = quando;
+  const dd = document.createElement("dd");
+  dd.innerHTML = cosa;
+  guasti.append(dt, dd);
+});
+
+document.getElementById("azzera").addEventListener("click", () => {
+  stato = {}; salva();
+  document.querySelectorAll('input[type="checkbox"]').forEach(c => {
+    c.checked = false; c.closest("li").classList.remove("spuntata");
+  });
+  aggiorna();
+});
+
+aggiorna();
+</script>
+</body>
+</html>

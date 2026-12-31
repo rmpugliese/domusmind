@@ -1,0 +1,96 @@
+{
+  "piani": [
+    {
+      "nome": "Accendi il rilevamento",
+      "descrizione": "",
+      "passi": "start_detection"
+    },
+    {
+      "nome": "Accoglienza in reception",
+      "descrizione": "Aspetta in reception, offre un giro della struttura e ricomincia da capo quando il giro finisce o nessuno lo segue.",
+      "passi": "sempre:\n  goto_location: reception\n  chiedi_si_o_no: Vuole fare un giro della struttura?\n  se si:\n    say: Volentieri, cominciamo.\n    say: Questa è la reception, dove accogliamo i visitatori e i parenti.\n    say: Quando non c'è personale disponibile, ad accogliervi ci penso io.\n    pausa: 3\n    say: Mi segua, andiamo a vedere una stanza.\n    goto_location: stanza paziente\n    pausa: 4\n    say: Questa è una stanza di degenza.\n    say: Ha tutti i comfort che servono al paziente.\n    say: E qui sopra c'è una telecamera.\n    say: Si accorge se una persona è presente, e se una persona è a terra.\n    pausa: 3\n    say: Adesso andiamo in farmacia.\n    goto_location: farmacia\n    pausa: 4\n    say: E questa è la farmacia, dove teniamo i medicinali.\n    say: Paracetamolo, vitamina C, integratori, antistaminici.\n    say: E i farmaci per le malattie neurodegenerative.\n    say: Qui c'è anche la mia base di ricarica.\n    pausa: 3\n    say: Il giro finisce qui.\n    say: Grazie della visita, e arrivederci.\n  se no:\n    say: Va bene, buona giornata.\n  se non_capito:\n    say: Ci riproviamo più tardi.\n"
+    },
+    {
+      "nome": "Acquisisci immagine",
+      "descrizione": "Scatta una fotografia e basta. Serve a guardare una stanza senza mandarci il robot.",
+      "passi": "capture_image"
+    },
+    {
+      "nome": "C'è qualcuno in stanza",
+      "descrizione": "Va in stanza e aspetta mezzo minuto per vedere se c'è qualcuno.",
+      "passi": "goto_location: stanza paziente\nattendi_persona: 30\nse qualcuno:\n  say: Buongiorno, passavo solo a controllare\nse nessuno:\n  capture_image\ntorna_indietro"
+    },
+    {
+      "nome": "Chiama il medico",
+      "descrizione": "Va in stanza e chiama in videoconferenza. Il contatto nella riga video_call deve essere il NOME esatto come appare nella rubrica del robot, trattini compresi.",
+      "passi": "goto_location: stanza paziente\nsay: Chiamo il medico, un momento\nvideo_call: Roberto-Pugliese"
+    },
+    {
+      "nome": "Consegna farmaci",
+      "descrizione": "Chiede di caricare il cassetto 1",
+      "passi": "goto_location: farmacia\npausa: 3\nsay: Buongiorno.\nsay: Mi servono i farmaci per il signor Rossi.\nsay: Li metta nel cassetto numero uno, per favore.\napri_cassetto: 1\ngoto_location: stanza paziente\npausa: 3\nsay: Buongiorno signor Rossi.\nsay: Ecco i farmaci per lei.\nsay: Sono nel cassetto numero uno.\napri_cassetto: 1\ngoto_location: home base\n"
+    },
+    {
+      "nome": "Manda la mappa",
+      "descrizione": "Chiede al robot la pianta che ha costruito girando, con i punti con nome. Non lo muove.",
+      "passi": "manda_mappa"
+    },
+    {
+      "nome": "Promemoria della terapia",
+      "descrizione": "Chiede se le medicine sono state prese. Pensato per il compito del mattino.",
+      "passi": "goto_location: stanza paziente\nchiedi_si_o_no: Buongiorno, ha preso le medicine?\nse si:\n  say: Benissimo, buona giornata\nse no:\n  say: Va bene, avviso subito l'infermiere\ntorna_indietro"
+    },
+    {
+      "nome": "Riassunto della notte",
+      "descrizione": "Manda per email cosa è successo fra le 23 e le 7, con le foto di quella notte.",
+      "passi": "manda_riassunto: stanotte"
+    },
+    {
+      "nome": "Tara Pavimento",
+      "descrizione": "Misura il pavimento. ATTENZIONE: il rilevamento deve essere GIA acceso da prima — start_detection risponde prima di aver finito, quindi i due passi non funzionano in fila.",
+      "passi": "tara_pavimento"
+    },
+    {
+      "nome": "Torna alla base",
+      "descrizione": "",
+      "passi": "goto_location: home base"
+    },
+    {
+      "nome": "Tour Fotografico",
+      "descrizione": "A mandare il robot in una location e a fargli fare una foto",
+      "passi": "goto_location: reception\nsay: sono arrivato alla reception\ncapture_image\ngoto_location: stanza paziente\nsay: buongiorno come va?\ncapture_image\ngoto_location: farmacia\nsay: eccomi in farmacia\ncapture_image\ngoto_location: home base\nsay: ho finito il giro e ora torno alla base"
+    },
+    {
+      "nome": "Vai a vedere",
+      "descrizione": "Va in stanza e chiede come sta la persona. Se nessuno risponde, guarda in basso e fotografa.",
+      "passi": "goto_location: stanza paziente\nchiedi_si_o_no: Va tutto bene?\nse si:\n  say: Bene, resto qui vicino\nse no:\n  say: Ho capito, avviso subito qualcuno\nse non_capito:\n  tilt_head: -20\n  capture_image\n  tilt_head: 0\ntorna_indietro"
+    },
+    {
+      "nome": "Visita guidata",
+      "descrizione": "Accompagna i visitatori nelle tre stanze, raccontando ciascuna con la conoscenza del posto.",
+      "passi": "say: Benvenuti, vi accompagno a vedere la struttura\ngoto_location: reception\ninformazioni_qui\ngoto_location: stanza paziente\ninformazioni_qui\ngoto_location: farmacia\ninformazioni_qui\nsay: La visita è finita, grazie di essere venuti\ngoto_location: home base"
+    }
+  ],
+  "note": [
+    {
+      "dove": "",
+      "titolo": "Integratori del mattino",
+      "testo": "Ogni mattina alle 8 prendo i seguenti integratori: vitamina C, vitamina D3, Omega-3, Magnesio."
+    },
+    {
+      "dove": "farmacia",
+      "titolo": "Descrizione Farmacia",
+      "testo": "La farmacia della nostra ipotetica RSA dispone di tutti i farmaci che servono ai nostri pazienti.\r\nIn farmacia c'e' anche la base di ricarica.\r\nEsempi di farmaci disponibili: Paracetamolo, Vitamina C, Integratori multispettro, Farmaci per malattie neurodegenerative, Propoli, Antistaminici."
+    },
+    {
+      "dove": "stanza paziente",
+      "titolo": "Descrizione Stanza Paziente",
+      "testo": "La stanza paziente della nostra ipoterica RSA dispone di tutti i confort che servono ai nostri pazienti.\r\nLa stanza e' anche dotata di una telecamera in grado di rilevare la presenza di persone e l'eventuale presenza di una persona a terra."
+    },
+    {
+      "dove": "reception",
+      "titolo": "Descrizione Reception",
+      "testo": "La Reception della nostra ipotetica RSA dispone di un ampio spazio di accoglienza per visitatori e parenti dei nostri pazienti.\r\nQui spesso un robot mobile autonomo accoglie le persone in assenza di personale disponibile al momento.\r\nIl robot e' in grado di accompagnare le persone in una visita della nostra stuttura."
+    }
+  ]
+}

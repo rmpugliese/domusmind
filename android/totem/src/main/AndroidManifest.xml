@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Parlare con la piattaforma sul NUC. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- `capture_image`: sul telefono la fotocamera c'è, ed è più facile che
+         sul robot, dove l'SDK non la espone affatto. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- `ask`: il microfono. Sul robot lo apriva l'SDK; qui è nostro. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Il servizio tiene il Totem in ascolto anche a schermo spento, e
+         riparte dopo un riavvio: un apparecchio appeso al muro non si
+         riaccende a mano. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+        Serve a comparire a schermo spento, come fa una sveglia.
+
+        Da Android 10 un'applicazione in secondo piano non puo` aprire una
+        finestra, e un servizio in primo piano non basta: quell'eccezione e`
+        stata tolta proprio in Android 10. `startActivity` non fallisce — non
+        succede e basta, che e` peggio, perche` non c'e` niente da leggere.
+        L'intento a schermo pieno e` la strada prevista.
+    -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <!--
+        Senza questo, su Android 13 e oltre, **nessuna notifica compare**: ne`
+        quella del servizio in primo piano, ne` l'avviso a schermo pieno che
+        deve accendere lo schermo per un video. Il servizio continua a
+        lavorare, quindi il guasto non si vede da nessuna parte — si vede solo
+        che il video non parte.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Black.NoTitleBar">
+
+        <!--
+            singleTask per la stessa ragione imparata sul robot: riaprendo
+            l'app dal launcher si torna all'istanza che c'è, invece di
+            crearne una seconda che si aggancia agli stessi ascoltatori
+            mentre la prima non si è mai staccata.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+
+        <!-- Il cervello del Totem: continua a lavorare a schermo spento. -->
+        <!--
+            **`foregroundServiceType` non e` una formalita`.**
+
+            Da Android 11 un'applicazione in secondo piano non puo` aprire la
+            fotocamera ne` il microfono, e un servizio in primo piano fa
+            eccezione **solo se dichiara di che tipo e`**. Senza queste due
+            parole `Camera.open()` risponde «Fail to connect to camera
+            service», che sembra un guasto del driver e invece e` un rifiuto
+            di sistema.
+
+            Sul robot non serviva: la` l'activity era sempre davanti, perche`
+            era la schermata iniziale. Il Totem lavora a schermo spento, e
+            tutto quello che sul robot era implicito qui va detto.
+
+            `microphone` c'e` perche' adesso il microfono si apre
+            davvero: il tocco sul volto fa partire il riconoscitore. Era
+            stato tolto quando non lo usava nessuno — si dichiara cio` che si
+            usa, la stessa regola del manifest delle capacita` — ed e`
+            tornato nel momento in cui e` diventato vero.
+        -->
+        <!--
+            Le due schermate dell'amministrazione. **Nessuna delle due e`
+            esportata**: ci si arriva solo dal volto, con un tocco lungo e il
+            PIN. Una configurazione raggiungibile da fuori sarebbe un modo di
+            cambiare l'indirizzo della piattaforma senza passare da casa.
+        -->
+        <activity android:name=".config.PinActivity" android:exported="false" />
+        <activity android:name=".config.ConfigActivity" android:exported="false" />
+
+        <service
+            android:name=".service.TotemService"
+            android:foregroundServiceType="camera|microphone"
+            android:exported="false" />
+
+        <!-- E riparte da solo dopo un riavvio del telefono. -->
+        <receiver
+            android:name=".service.AvvioReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
