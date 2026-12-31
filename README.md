@@ -9,6 +9,8 @@ cosa sia nessuno di loro.
 Non è un prototipo. Gira da mesi in una casa abitata, dove se smette di
 funzionare qualcuno se ne accorge subito.
 
+![L'architettura di DomusMind: la mente, la piattaforma, le mani e i sensi](docs/architettura.svg)
+
 ---
 
 ## I — L'architettura: la piattaforma non sa cosa sia un robot
