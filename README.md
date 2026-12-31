@@ -59,6 +59,13 @@ motori diversi.
 sai quale sia, e può cambiare sotto di te senza che nessuno te lo dica. Qui la
 domanda «chi pensa, a casa mia?» ha una risposta, e la risposta la dài tu.
 
+E la scelta non è ideologica, è misurata. Un modello grande lontano batte un
+modello piccolo vicino: GPT-OSS-20B attraverso internet, 6 casi su 6 a 0,7 s
+di media; Qwen3-8B sulla macchina stessa, 4-5 su 6 a 2,3 s. Il viaggio di rete
+costa molto meno di quanto costi un modello piccolo — e l'8B **ignora gli
+`enum` dello schema**, inventandosi stanze che non esistono. «Locale» non è
+automaticamente meglio: è una delle opzioni, e va misurata come le altre.
+
 ### Sovranità come meccanismo, non come slogan
 
 Dire «i tuoi dati restano tuoi» non costa niente. Queste invece sono tre righe
@@ -103,69 +110,32 @@ confine giusto non è quello che la tecnologia permette.
 
 ---
 
-## IV — Nove episodi, e cosa è costato impararli
+## IV — Il metodo: misurare invece di affermare
 
-Ogni riga qui sotto è costata una prova sul campo. Nessuna sarebbe emersa da
-un ragionamento a tavolino, ed è il motivo per cui questo repository esiste.
+In un sistema così non si sbaglia scrivendo codice sbagliato. Si sbaglia
+credendo a una cosa ragionevole che non è vera, e accorgendosene mesi dopo.
 
-**1. Un modello grande lontano batte un modello piccolo vicino.**
-GPT-OSS-20B attraverso internet: 6 casi su 6, 0,7 s di media. Qwen3-8B sulla
-macchina stessa: 4-5 su 6, 2,3 s. Il viaggio di rete costa molto meno di
-quanto costi un modello piccolo — e l'8B **ignora gli `enum` dello schema**,
-inventandosi stanze che non esistono.
-
-**2. Sei casi non bastano a dire «stessa accuratezza».**
-Avevo concluso che spegnere i token di ragionamento fosse gratis: tre volte
-più veloce, nessun errore in più. Il campione però non comprendeva «seguimi»,
-che senza ragionamento smette di chiamare la funzione giusta. La misura non
-era sbagliata: era **troppo piccola per la conclusione che le avevo fatto
-portare**.
-
-**3. «Non succede niente» non è una diagnosi.**
 Per mesi ho scritto nei documenti che il robot non sapesse rilevare le
-persone. Erano **tre no-op impilati** — distanza a zero, un permesso negato,
-un metadata assente — e tutte e tre le chiamate rispondevano «riuscito».
-Quando una libreria inghiotte gli errori, l'unica difesa è **rileggere lo
-stato** invece di dedurlo dall'assenza di eventi.
+persone. Erano **tre no-op impilati** — una distanza a zero, un permesso
+negato, un metadata assente — e tutte e tre le chiamate rispondevano
+«riuscito». Da fuori, una funzione che fallisce in silenzio e una funzione che
+non esiste sono indistinguibili. Rileggere lo stato invece di dedurlo
+dall'assenza di eventi è costato cinque minuti, il giorno in cui l'ho fatto.
 
-**4. Il protocollo prevede una lista, il modello ne manda una sola.**
-L'API prevede più chiamate di funzione per turno; misurato, `gpt-oss-20b` ne
-restituisce sempre **una**, con e senza il parametro che dovrebbe cambiarlo. A
-«vai in cucina e di' che la cena è pronta» tornava solo lo spostamento. La
-sequenza va quindi **chiesta come oggetto** — ed è finita per essere la
-soluzione migliore: un piano si legge, si mostra, si salva e si riesegue.
+E una volta avevo concluso, misurando, che spegnere i token di ragionamento
+fosse gratis: tre volte più veloce, nessun errore in più. Il campione però non
+comprendeva «seguimi», che senza ragionamento smette di chiamare la funzione
+giusta. **La misura non era sbagliata: era troppo piccola per la conclusione
+che le avevo fatto portare** — e la differenza fra le due cose si vede solo
+allargando il campione.
 
-**5. Il modello passa argomenti che non esistono.**
-A una funzione senza parametri ha passato `location="cucina"`. Innocuo lì, non
-in generale. E nel caso opposto — un campo obbligatorio **omesso** — il robot
-ha letto un errore di Python ad alta voce. Gli strumenti vanno progettati per
-quando il modello sbaglia, non per quando indovina.
+Ne ho annotate **cinquantatré** di questo genere, ognuna con i suoi numeri,
+molte delle quali sono io che correggo me stesso.
 
-**6. Il difetto peggiore non è il robot che sbaglia: è il robot che sbaglia e
-lo racconta al contrario.** Tre difetti diversi hanno prodotto lo stesso
-sintomo — un fallimento annunciato a voce che non era mai avvenuto. In un
-sistema che assiste qualcuno, è la classe di guasti che conta più di tutte.
+### → [LEZIONI.md — cinquantatré cose imparate sbagliando](LEZIONI.md)
 
-**7. Il guasto che non lascia traccia.**
-Una radio aggiunta alla libreria: la piattaforma la trova, il modello la
-chiede correttamente, un apparecchio la suona e l'altro no — **senza alcun
-errore, da nessuna parte**. Il certificato era firmato da un'autorità che
-l'Android più vecchio non sa validare. Le quattro radio che avevano sempre
-funzionato erano tutte in chiaro: l'indizio era lì da mesi, e nessuno lo
-aveva letto.
-
-**8. Un piano salvato può diventare falso senza che nessuno lo tocchi.**
-Basta rinominare una stanza sulla mappa. Per questo i piani programmati si
-rivalidano contro il manifest **a ogni esecuzione**, non solo quando li si
-scrive.
-
-**9. Il valore con cui si dice «non farlo» era il peggiore di tutti.**
-Mettere a zero il parametro che tiene caldo il modello non spegneva il ciclo:
-ne toglieva la pausa, cioè una chiamata dopo l'altra senza respiro. Chiunque
-avesse voluto disattivarlo avrebbe ottenuto **l'opposto**.
-
-Le altre quarantaquattro stanno in [DOCUMENTAZIONE.md](DOCUMENTAZIONE.md), insieme a
-come si installa e come si aggiunge una capacità.
+Se da questo repository doveste leggere una cosa sola, leggete quella. Il
+codice lo scrive chiunque; quelle sono costate mesi.
 
 ---
 

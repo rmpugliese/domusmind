@@ -77,6 +77,12 @@ pacchetti/*.tar.gz
 # codice, e tutte insieme disegnano le abitudini di chi vive qui.
 tools/.cache_*.json
 
+# ─── Materiale di pubblicazione ────────────────────────────────────────────
+#
+# Bozze di post, testi per i social, note di lancio. Roba che accompagna il
+# progetto ma non ne fa parte, e che invecchia in fretta.
+.pubblicazione/
+
 # ─── Sistema ───────────────────────────────────────────────────────────────
 .DS_Store
 .claude/settings.local.json
